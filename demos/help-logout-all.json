@@ -1,0 +1,129 @@
+{
+ "page": {
+  "path": "/settings/security",
+  "title": "账户安全与登录",
+  "shots": [
+   {
+    "anchor": "账户安全与登录页：页头写着登录方式数和最近登录时间，下方是登录设备"
+   },
+   {
+    "anchor": "修改密码弹窗：修改成功后所有设备上的登录会失效",
+    "click": "修改"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-security",
+  "title": "账户安全示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-21T09:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-20T13:40:00.000Z",
+     "last_login_at": "2026-12-20T13:40:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/connections",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "connections": [
+      {
+       "provider": "email",
+       "bound": true
+      },
+      {
+       "provider": "phone",
+       "bound": false
+      },
+      {
+       "provider": "wechat",
+       "bound": true,
+       "display_name": "林屿",
+       "created_at": "2026-03-02T02:20:00.000Z"
+      }
+     ],
+     "login_methods_count": 2
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/oauth/apps",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/result-shares",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  }
+ ]
+}
