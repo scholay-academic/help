@@ -1,0 +1,177 @@
+{
+ "page": {
+  "path": "/journal-abbreviation",
+  "title": "期刊缩写查询",
+  "shots": [
+   {
+    "anchor": "期刊缩写查询页：输入框和“试试”后面的示例"
+   },
+   {
+    "anchor": "点示例“Frontiers in Psychology”后，列出候选期刊和各自的 ISO 4 缩写、NLM 风格缩写",
+    "click": "Frontiers in Psychology"
+   },
+   {
+    "anchor": "点示例“Proc Natl Acad Sci U S A”后，PNAS 的两种缩写：ISO 4 带点号，NLM 不带",
+    "click": "Proc Natl Acad Sci U S A"
+   },
+   {
+    "anchor": "页面下方的说明：GB/T 7714、ICMJE、APA 和目标期刊各要求怎样写刊名",
+    "scroll": "GB/T 7714—2025"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "POST",
+   "path": "/public/journals/search",
+   "body": "{\"type\":\"journal\",\"page\":1,\"page_size\":20,\"name\":\"Frontiers in Psychology\",\"name_match\":\"token\"}",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "rows": [
+      {
+       "unified": {
+        "id": 41201,
+        "canonical_name": "Frontiers in Psychology",
+        "seo_slug": "frontiers-in-psychology",
+        "electronic_issn": "1664-1078",
+        "issn_l": "1664-1078"
+       }
+      },
+      {
+       "unified": {
+        "id": 41188,
+        "canonical_name": "Frontiers in Psychiatry",
+        "seo_slug": "frontiers-in-psychiatry",
+        "electronic_issn": "1664-0640",
+        "issn_l": "1664-0640"
+       }
+      },
+      {
+       "unified": {
+        "id": 40976,
+        "canonical_name": "Frontiers in Human Neuroscience",
+        "seo_slug": "frontiers-in-human-neuroscience",
+        "electronic_issn": "1662-5161",
+        "issn_l": "1662-5161"
+       }
+      }
+     ],
+     "total": 3,
+     "page": 1,
+     "page_size": 20
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/search",
+   "body": "{\"type\":\"journal\",\"page\":1,\"page_size\":20,\"name\":\"proc national acad sci united states america\",\"name_match\":\"token\"}",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "rows": [
+      {
+       "unified": {
+        "id": 30112,
+        "canonical_name": "Proceedings of the National Academy of Sciences of the United States of America",
+        "seo_slug": "pnas",
+        "print_issn": "0027-8424",
+        "electronic_issn": "1091-6490",
+        "issn_l": "0027-8424"
+       }
+      }
+     ],
+     "total": 1,
+     "page": 1,
+     "page_size": 20
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/abbreviations",
+   "body": "{\"ids\":[41201,41188,40976]}",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 41201,
+       "status": "ok",
+       "journal_id": 41201,
+       "name": "Frontiers in Psychology",
+       "seo_slug": "frontiers-in-psychology",
+       "issns": [
+        "1664-1078"
+       ],
+       "iso4": "Front. Psychol.",
+       "nlm": "Front Psychol",
+       "nlm_basis": "recorded"
+      },
+      {
+       "id": 41188,
+       "status": "ok",
+       "journal_id": 41188,
+       "name": "Frontiers in Psychiatry",
+       "seo_slug": "frontiers-in-psychiatry",
+       "issns": [
+        "1664-0640"
+       ],
+       "iso4": "Front. Psychiatry",
+       "nlm": "Front Psychiatry",
+       "nlm_basis": "recorded"
+      },
+      {
+       "id": 40976,
+       "status": "ok",
+       "journal_id": 40976,
+       "name": "Frontiers in Human Neuroscience",
+       "seo_slug": "frontiers-in-human-neuroscience",
+       "issns": [
+        "1662-5161"
+       ],
+       "iso4": "Front. Hum. Neurosci.",
+       "nlm": "Front Hum Neurosci",
+       "nlm_basis": "recorded"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/abbreviations",
+   "body": "{\"ids\":[30112]}",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 30112,
+       "status": "ok",
+       "journal_id": 30112,
+       "name": "Proceedings of the National Academy of Sciences of the United States of America",
+       "seo_slug": "pnas",
+       "issns": [
+        "0027-8424",
+        "1091-6490"
+       ],
+       "iso4": "Proc. Natl. Acad. Sci. U.S.A.",
+       "nlm": "Proc Natl Acad Sci U S A",
+       "nlm_basis": "recorded"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

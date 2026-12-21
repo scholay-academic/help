@@ -1,0 +1,23 @@
+{
+ "page": {
+  "path": "/reference-checker",
+  "title": "参考文献核对",
+  "shots": [
+   {"anchor": "参考文献核对页：粘贴框和“填入示例”"},
+   {"anchor": "点“填入示例”后，粘贴框里是 4 条参考文献，识别出 4 条", "click": "填入示例"},
+   {"anchor": "点“开始核对”后，按结论分组：没查到、有出入、已核对", "click": "开始核对"},
+   {"anchor": "“有出入”一组：年份与查到的不一致，下面列出查到的文献", "scroll": "核对完成,共 4 条"}
+  ]
+ },
+ "api": [
+  {"method": "POST", "path": "/public/references/check", "status": 200, "json": {"code": 0, "message": "success", "data": {
+   "results": [
+    {"status": "verified", "doi_state": "resolved", "doi": "", "record": {"title": "Deep learning", "authors": ["Yann LeCun", "Yoshua Bengio", "Geoffrey Hinton"], "year": 2015, "venue": "Nature", "volume": "521", "issue": "7553", "pages": "436-444", "doi": "10.1038/nature14539"}},
+    {"status": "verified", "record": {"title": "Deep Residual Learning for Image Recognition", "authors": ["Kaiming He", "Xiangyu Zhang", "Shaoqing Ren", "Jian Sun"], "year": 2016, "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "pages": "770-778", "doi": "10.1109/CVPR.2016.90"}},
+    {"status": "partial", "diffs": [{"field": "year", "cited": "2019", "found": "2017"}], "record": {"title": "Attention Is All You Need", "authors": ["Ashish Vaswani", "Noam Shazeer", "Niki Parmar", "Jakob Uszkoreit", "Llion Jones", "Aidan N. Gomez", "Łukasz Kaiser", "Illia Polosukhin"], "year": 2017, "venue": "Advances in Neural Information Processing Systems", "volume": "30"}},
+    {"status": "not_found"}
+   ],
+   "allowance": {"limit": 20, "remaining": 16}
+  }}}
+ ]
+}
