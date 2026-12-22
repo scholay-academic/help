@@ -1,0 +1,206 @@
+{
+ "session": {
+  "sessionId": "claw-demo-overdispersion",
+  "title": "缺课天数能不能用泊松回归：过度离散",
+  "messages": [
+   {
+    "id": "help-overdispersion-u1",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "附件 quine.csv 来自 R 的 MASS 包：澳大利亚一个镇 146 名学生一学年的缺课天数（Days），Sex 是性别（F 女生，M 男生）。我用泊松回归比较男女生，P < 0.001，能写“男生缺课显著更多”吗？请先检查泊松回归适不适用。"
+     }
+    ],
+    "timestamp": "2026-12-22T03:00:00.000Z"
+   },
+   {
+    "id": "help-overdispersion-a1a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Poisson assumes variance = mean. Group mean/variance, Pearson dispersion, Poisson fit."
+     },
+     {
+      "type": "text",
+      "text": "先按性别算平均数和方差，再拟合泊松回归，计算离散比。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-overdispersion-run1",
+      "name": "run_python",
+      "input": {
+       "file": "quine.csv",
+       "steps": [
+        "read 146 rows",
+        "mean and variance by Sex",
+        "Poisson regression Days ~ Sex",
+        "Pearson chi-square / residual df"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-22T03:00:03.000Z"
+   },
+   {
+    "id": "help-overdispersion-tr1",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-overdispersion-run1",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-22T03:00:11.000Z"
+   },
+   {
+    "id": "help-overdispersion-a1b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "先不要这样写，这份数据不适合用泊松回归。泊松回归假定：同一组里，方差等于平均数。\n\n| 性别 | 人数 | 平均缺课天数 | 方差 | 方差 ÷ 平均数 |\n|---|---|---|---|---|\n| 女生 | 80 | 15.2 | 253.8 | 16.7 |\n| 男生 | 66 | 18.0 | 276.7 | 15.4 |\n\n两组的方差都是平均数的 15 倍以上，这叫过度离散。整个模型的离散比（Pearson 卡方 ÷ 残差自由度）是 2318.6 ÷ 144 = 16.1，接近 1 才算符合假定。\n\n你的计算没有错：缺课率之比是 1.18，P < 0.001。问题在标准误。泊松回归以为数据的波动很小，把标准误算小了，P 值也就跟着变小。"
+     }
+    ],
+    "timestamp": "2026-12-22T03:00:21.000Z"
+   },
+   {
+    "id": "help-overdispersion-u2",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "那请改用负二项回归，画图比较泊松模型、负二项模型和实际数据，看哪个更像。"
+     }
+    ],
+    "timestamp": "2026-12-22T03:03:00.000Z"
+   },
+   {
+    "id": "help-overdispersion-a2a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "glm.nb; expected counts per bin for both models; theta, AIC; zeros and >=30."
+     },
+     {
+      "type": "text",
+      "text": "拟合负二项回归，算出两个模型预计每一段缺课天数各有多少人，和实际人数画在一起。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-overdispersion-run2",
+      "name": "run_python",
+      "input": {
+       "file": "quine.csv",
+       "steps": [
+        "negative binomial regression Days ~ Sex",
+        "expected counts by bin",
+        "AIC for both models",
+        "figure"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-22T03:03:03.000Z"
+   },
+   {
+    "id": "help-overdispersion-tr2",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-overdispersion-run2",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-22T03:03:11.000Z"
+   },
+   {
+    "id": "help-overdispersion-a2b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "负二项回归多了一个参数 θ，让方差可以大于平均数：方差 = 平均数 + 平均数² ÷ θ。这里 θ = 1.07。θ 越小，数据越分散。\n\n| 缺课天数 | 实际人数 | 泊松模型预计 | 负二项模型预计 |\n|---|---|---|---|\n| 0 天 | 9 | 0.0 | 7.3 |\n| 30 天及以上 | 27 | 0.4 | 24.5 |\n\n泊松模型认为几乎没有人全勤，也几乎没有人缺课 30 天以上，实际上两头都有不少人。负二项模型接近得多，AIC 从 2649.7 降到 1123.3。它也不是处处吻合：1～4 天预计 28.0 人，实际 17 人。\n\n![实际人数与两个模型预计人数的对比图](/api/v1/staging-assets/help-overdispersion/fig1.png)"
+     }
+    ],
+    "timestamp": "2026-12-22T03:03:21.000Z"
+   },
+   {
+    "id": "help-overdispersion-u3",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "换了模型以后，男女生的差别还显著吗？结论怎么写？再给我能重跑的 R 代码。"
+     }
+    ],
+    "timestamp": "2026-12-22T03:06:00.000Z"
+   },
+   {
+    "id": "help-overdispersion-a3a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Compare RR and CI across Poisson, quasi-Poisson, NB. Same RR, different SE. Conclusion: not evidence of no difference."
+     },
+     {
+      "type": "text",
+      "text": "把泊松、准泊松和负二项三种回归的结果放在一起比较，再整理代码。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-overdispersion-run3",
+      "name": "run_python",
+      "input": {
+       "file": "quine.csv",
+       "steps": [
+        "quasi-Poisson regression",
+        "rate ratio and 95% CI for three models",
+        "figure",
+        "export R code"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-22T03:06:03.000Z"
+   },
+   {
+    "id": "help-overdispersion-tr3",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-overdispersion-run3",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-22T03:06:11.000Z"
+   },
+   {
+    "id": "help-overdispersion-a3b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "不显著了。三种回归的缺课率之比都是 1.18，变的是标准误和置信区间。\n\n| 模型 | 缺课率之比（95% CI） | 标准误（对数） | P |\n|---|---|---|---|\n| 泊松 | 1.18（1.09～1.28） | 0.041 | < 0.001 |\n| 准泊松 | 1.18（0.86～1.63） | 0.164 | 0.32 |\n| 负二项 | 1.18（0.85～1.63） | 0.166 | 0.32 |\n\n准泊松回归把标准误乘以离散比的平方根：0.041 × √16.1 ≈ 0.164。\n\n结论可以写成：“缺课天数过度离散（离散比 16.1），因此采用负二项回归。男生的缺课率是女生的 1.18 倍（95% CI 0.85～1.63，P = 0.32），没有发现男女生有差别的充分证据。”区间从低 15% 到高 63%，所以也不能写成“男女生缺课一样多”。\n\n![三种回归的缺课率之比和 95% 置信区间](/api/v1/staging-assets/help-overdispersion/fig2.png)\n\n```r\nlibrary(MASS)\nd <- read.csv(\"quine.csv\")\naggregate(Days ~ Sex, d, function(x) c(n = length(x), mean = mean(x), var = var(x)))\np <- glm(Days ~ Sex, family = poisson, data = d)\nsum(resid(p, type = \"pearson\")^2) / df.residual(p)   # 离散比\nm <- glm.nb(Days ~ Sex, data = d)\nsummary(m)\nexp(cbind(RR = coef(m), confint.default(m)))[\"SexM\", ]\n```"
+     }
+    ],
+    "timestamp": "2026-12-22T03:06:21.000Z"
+   }
+  ]
+ }
+}
