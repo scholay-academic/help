@@ -1,0 +1,139 @@
+{
+ "page": {
+  "path": "/unsubscribe?t=9001.marketing.demo",
+  "title": "退订邮件与通知设置",
+  "shots": [
+   {
+    "anchor": "退订页：点优惠邮件里的“退订”链接打开，点“确认退订”才会退订"
+   },
+   {
+    "anchor": "点“确认退订”后显示“已退订”",
+    "click": "确认退订"
+   },
+   {
+    "anchor": "通知设置页：“优惠与活动邮件”已经关闭，“服务通知邮件”仍然打开，“会员到期短信”标着未绑定手机号",
+    "click": "打开通知设置"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-unsubscribe",
+  "title": "邮件退订示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-22T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-22T01:00:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/connections",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "connections": [
+      {
+       "provider": "email",
+       "bound": true
+      },
+      {
+       "provider": "phone",
+       "bound": false
+      },
+      {
+       "provider": "wechat",
+       "bound": true,
+       "display_name": "林屿",
+       "created_at": "2026-03-02T02:20:00.000Z"
+      }
+     ],
+     "login_methods_count": 2
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/notify/unsubscribe",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "scope": "marketing"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/notify-prefs",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "notice_email": true,
+     "notice_sms": true,
+     "marketing_email": false,
+     "personalized": true,
+     "has_email": true,
+     "has_phone": false,
+     "text_version": "2026-11-16-ai-usage"
+    }
+   }
+  }
+ ]
+}
