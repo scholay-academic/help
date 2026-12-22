@@ -1,0 +1,308 @@
+{
+ "page": {
+  "path": "/library/312?tab=papers",
+  "title": "我的资源 · 文献信息",
+  "shots": [
+   {
+    "anchor": "项目的文献集：第一篇缺少作者和年份，徽章写着“基本信息·待补全”"
+   },
+   {
+    "anchor": "点开“基本信息·待补全”：清单列出缺少的项目，菜单里有“手动编辑”",
+    "click": "基本信息·待补全"
+   },
+   {
+    "anchor": "“文献信息”弹窗的“基本信息”页签：左侧表单，右侧实时预览",
+    "click": "手动编辑"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-paper-info",
+  "title": "文献信息示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-22T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 300,
+       "user_id": 9001,
+       "title": "默认文件夹",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": true,
+       "created_at": "2026-12-22T01:00:00.000Z",
+       "updated_at": "2026-12-22T01:00:00.000Z",
+       "paper_count": 0,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-22T01:00:00.000Z"
+      },
+      {
+       "id": 312,
+       "user_id": 9001,
+       "title": "机器学习工具综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-22T01:00:00.000Z",
+       "updated_at": "2026-12-22T01:00:00.000Z",
+       "paper_count": 2,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-22T01:00:00.000Z"
+      }
+     ],
+     "paper_total": 2,
+     "default_project_id": 300,
+     "unassigned_count": 0
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/312",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 312,
+     "user_id": 9001,
+     "title": "机器学习工具综述",
+     "icon": "",
+     "icon_color": "",
+     "pinned_at": null,
+     "is_default": false,
+     "created_at": "2026-12-22T01:00:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "paper_count": 2,
+     "material_count": 0,
+     "has_manuscript": false,
+     "activity_at": "2026-12-22T01:00:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 4102,
+       "project_ids": [
+        312
+       ],
+       "source": "local",
+       "source_paper_id": "local-4102",
+       "title": "",
+       "link_state": "free",
+       "origin": "upload",
+       "og_title": "Scikit-learn: Machine Learning in Python",
+       "og_abstract": "Scikit-learn is a Python module integrating a wide range of state-of-the-art machine learning algorithms for medium-scale supervised and unsupervised problems. This package focuses on bringing machine learning to non-specialists using a general-purpose high-level language.",
+       "pdf_original_filename": "pedregosa11a.pdf",
+       "pdf_size": 42310,
+       "pdf_mime": "application/pdf",
+       "pdf_uploaded_at": "2026-12-21T08:12:00.000Z",
+       "created_at": "2026-12-21T08:12:00.000Z",
+       "updated_at": "2026-12-21T08:12:00.000Z"
+      },
+      {
+       "id": 4101,
+       "project_ids": [
+        312
+       ],
+       "source": "local",
+       "source_paper_id": "local-4101",
+       "title": "",
+       "link_state": "free",
+       "origin": "upload",
+       "og_title": "Visualizing Data using t-SNE",
+       "og_authors": [
+        {
+         "name": "Laurens van der Maaten"
+        },
+        {
+         "name": "Geoffrey Hinton"
+        }
+       ],
+       "og_year": 2008,
+       "og_venue": "Journal of Machine Learning Research",
+       "og_abstract": "We present a new technique called \"t-SNE\" that visualizes high-dimensional data by giving each datapoint a location in a two or three-dimensional map.",
+       "pdf_original_filename": "vandermaaten08a.pdf",
+       "pdf_uploaded_at": "2026-12-21T08:10:00.000Z",
+       "created_at": "2026-12-21T08:10:00.000Z",
+       "updated_at": "2026-12-21T08:10:00.000Z"
+      }
+     ],
+     "total": 2
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library/by-upstream/local/local-4102",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 4102,
+     "project_ids": [
+      312
+     ],
+     "source": "local",
+     "source_paper_id": "local-4102",
+     "title": "",
+     "link_state": "free",
+     "origin": "upload",
+     "og_title": "Scikit-learn: Machine Learning in Python",
+     "og_abstract": "Scikit-learn is a Python module integrating a wide range of state-of-the-art machine learning algorithms for medium-scale supervised and unsupervised problems. This package focuses on bringing machine learning to non-specialists using a general-purpose high-level language.",
+     "pdf_original_filename": "pedregosa11a.pdf",
+     "pdf_size": 45056,
+     "pdf_mime": "application/pdf",
+     "pdf_uploaded_at": "2026-12-21T08:12:00.000Z",
+     "created_at": "2026-12-21T08:12:00.000Z",
+     "updated_at": "2026-12-21T08:12:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/312/library/status",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "sources": [
+      {
+       "kind": "paper",
+       "source_id": 4102,
+       "doc_id": 4102,
+       "stage": "ready",
+       "status": "ready",
+       "title": "Scikit-learn: Machine Learning in Python",
+       "pagination": "pages",
+       "page_count": 6,
+       "has_card": false,
+       "card_state": "none",
+       "parsed_at": "2026-12-21T08:20:00.000Z"
+      },
+      {
+       "kind": "paper",
+       "source_id": 4101,
+       "doc_id": 4101,
+       "stage": "ready",
+       "status": "ready",
+       "title": "Visualizing Data using t-SNE",
+       "pagination": "pages",
+       "page_count": 27,
+       "has_card": false,
+       "card_state": "none",
+       "parsed_at": "2026-12-21T08:20:00.000Z"
+      }
+     ],
+     "summary": {
+      "total": 2,
+      "ready": 2,
+      "pending": 0,
+      "metadata_only": 0,
+      "attention": 0,
+      "skipped": 0
+     }
+    }
+   }
+  }
+ ]
+}

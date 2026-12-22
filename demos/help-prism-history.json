@@ -1,0 +1,1374 @@
+{
+ "page": {
+  "path": "/prism?p=401",
+  "title": "智能写作 · 修改记录",
+  "shots": [
+   {
+    "anchor": "智能写作的稿件页：右侧“稿件集”页签栏的右端有“修改记录”"
+   },
+   {
+    "anchor": "打开“修改记录”：右边是时间线，默认选中最近一次修改",
+    "click": "修改记录"
+   },
+   {
+    "anchor": "选中 AI 压缩“数据与方法”的那条记录：被删掉的一段留在原处并划线",
+    "click": "把“数据与方法”压缩到两段以内",
+    "scroll": "有 2 只企鹅没有喙长、喙深和体重的测量值，分析时剔除，实际纳入 342 只；另有 11 只性别未知，因此本文不按性别分组。"
+   },
+   {
+    "anchor": "给选中的记录加标签：输入框里提示“初稿 / 投稿版 / 返修版…”",
+    "click": "加标签"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "projects": [
+      {
+       "id": 401,
+       "user_id": 9001,
+       "title": "企鹅喙形与体重",
+       "schema_version": "struct",
+       "read_only": true,
+       "created_at": "2026-12-18T01:10:00.000Z",
+       "updated_at": "2026-12-20T07:25:00.000Z"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "project": {
+      "id": 401,
+      "user_id": 9001,
+      "title": "企鹅喙形与体重",
+      "schema_version": "struct",
+      "read_only": true,
+      "created_at": "2026-12-18T01:10:00.000Z",
+      "updated_at": "2026-12-20T07:25:00.000Z"
+     },
+     "files": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/struct",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "struct": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [
+       {
+        "id": "b1",
+        "type": "heading",
+        "level": 1,
+        "text": "引言",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "引言"
+         }
+        ]
+       },
+       {
+        "id": "b2",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅属有阿德利企鹅、帽带企鹅和巴布亚企鹅三个物种，在南极半岛一带同域繁殖"
+         },
+         {
+          "t": "cite",
+          "key": "gorman2014"
+         },
+         {
+          "t": "text",
+          "v": "。三者的喙形和体型不同，常用来讨论取食差异。"
+         }
+        ]
+       },
+       {
+        "id": "b3",
+        "type": "heading",
+        "level": 1,
+        "text": "数据与方法",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据与方法"
+         }
+        ]
+       },
+       {
+        "id": "b4",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据来自 R 的 penguins 数据集"
+         },
+         {
+          "t": "cite",
+          "key": "horst2022"
+         },
+         {
+          "t": "text",
+          "v": "，是 2007 至 2009 年在帕默群岛三个岛屿上测量的 344 只企鹅，其中阿德利企鹅 152 只、帽带企鹅 68 只、巴布亚企鹅 124 只。"
+         }
+        ]
+       },
+       {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深（mm）和体重（g），按物种计算均值和标准差后比较。"
+         }
+        ]
+       },
+       {
+        "id": "b7",
+        "type": "heading",
+        "level": 1,
+        "text": "结果",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "结果"
+         }
+        ]
+       },
+       {
+        "id": "b8",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅、帽带企鹅和巴布亚企鹅的平均体重分别为 3701 g、3733 g 和 5076 g，平均喙长分别为 38.8 mm、48.8 mm 和 47.5 mm。"
+         }
+        ]
+       },
+       {
+        "id": "b9",
+        "type": "heading",
+        "level": 1,
+        "text": "讨论",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "讨论"
+         }
+        ]
+       },
+       {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小，平均 15.0 mm，另外两种都在 18.4 mm 左右。"
+         }
+        ]
+       }
+      ],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "version_id": 14
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/templates",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "templates": [
+      {
+       "key": "article",
+       "name": "通用论文",
+       "doc_class": "article",
+       "bib_numbering": "citation",
+       "category": "通用",
+       "description": "",
+       "cite_style": "bracket",
+       "labels": "auto"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/conformance",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "conformance": {
+      "template": "article",
+      "ok": true,
+      "missing": [],
+      "word_count": 420
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/history",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "records": [
+      {
+       "id": "v13-14",
+       "author": "user",
+       "from_version_id": 13,
+       "to_version_id": 14,
+       "to_version_no": 4,
+       "started_at": "2026-12-20T07:12:00.000Z",
+       "ended_at": "2026-12-20T07:25:00.000Z",
+       "saves": 3,
+       "changes": 1,
+       "current": true
+      },
+      {
+       "id": "v12-13",
+       "author": "agent",
+       "from_version_id": 12,
+       "to_version_id": 13,
+       "to_version_no": 3,
+       "started_at": "2026-12-19T06:40:00.000Z",
+       "ended_at": "2026-12-19T06:40:00.000Z",
+       "saves": 1,
+       "changes": 2,
+       "title": "把“数据与方法”压缩到两段以内"
+      },
+      {
+       "id": "v11-12",
+       "author": "user",
+       "from_version_id": 11,
+       "to_version_id": 12,
+       "to_version_no": 2,
+       "started_at": "2026-12-18T01:20:00.000Z",
+       "ended_at": "2026-12-18T03:05:00.000Z",
+       "saves": 9,
+       "changes": 10,
+       "label": "初稿"
+      },
+      {
+       "id": "v0-11",
+       "author": "user",
+       "from_version_id": 0,
+       "to_version_id": 11,
+       "to_version_no": 1,
+       "started_at": "2026-12-18T01:10:00.000Z",
+       "ended_at": "2026-12-18T01:10:00.000Z",
+       "saves": 1,
+       "changes": 0,
+       "initial": true
+      }
+     ],
+     "next_before": 0
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/history/14",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "from": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [
+       {
+        "id": "b1",
+        "type": "heading",
+        "level": 1,
+        "text": "引言",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "引言"
+         }
+        ]
+       },
+       {
+        "id": "b2",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅属有阿德利企鹅、帽带企鹅和巴布亚企鹅三个物种，在南极半岛一带同域繁殖"
+         },
+         {
+          "t": "cite",
+          "key": "gorman2014"
+         },
+         {
+          "t": "text",
+          "v": "。三者的喙形和体型不同，常用来讨论取食差异。"
+         }
+        ]
+       },
+       {
+        "id": "b3",
+        "type": "heading",
+        "level": 1,
+        "text": "数据与方法",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据与方法"
+         }
+        ]
+       },
+       {
+        "id": "b4",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据来自 R 的 penguins 数据集"
+         },
+         {
+          "t": "cite",
+          "key": "horst2022"
+         },
+         {
+          "t": "text",
+          "v": "，是 2007 至 2009 年在帕默群岛三个岛屿上测量的 344 只企鹅，其中阿德利企鹅 152 只、帽带企鹅 68 只、巴布亚企鹅 124 只。"
+         }
+        ]
+       },
+       {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深（mm）和体重（g），按物种计算均值和标准差后比较。"
+         }
+        ]
+       },
+       {
+        "id": "b7",
+        "type": "heading",
+        "level": 1,
+        "text": "结果",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "结果"
+         }
+        ]
+       },
+       {
+        "id": "b8",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅、帽带企鹅和巴布亚企鹅的平均体重分别为 3701 g、3733 g 和 5076 g，平均喙长分别为 38.8 mm、48.8 mm 和 47.5 mm。"
+         }
+        ]
+       },
+       {
+        "id": "b9",
+        "type": "heading",
+        "level": 1,
+        "text": "讨论",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "讨论"
+         }
+        ]
+       },
+       {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小。"
+         }
+        ]
+       }
+      ],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "to": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [
+       {
+        "id": "b1",
+        "type": "heading",
+        "level": 1,
+        "text": "引言",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "引言"
+         }
+        ]
+       },
+       {
+        "id": "b2",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅属有阿德利企鹅、帽带企鹅和巴布亚企鹅三个物种，在南极半岛一带同域繁殖"
+         },
+         {
+          "t": "cite",
+          "key": "gorman2014"
+         },
+         {
+          "t": "text",
+          "v": "。三者的喙形和体型不同，常用来讨论取食差异。"
+         }
+        ]
+       },
+       {
+        "id": "b3",
+        "type": "heading",
+        "level": 1,
+        "text": "数据与方法",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据与方法"
+         }
+        ]
+       },
+       {
+        "id": "b4",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据来自 R 的 penguins 数据集"
+         },
+         {
+          "t": "cite",
+          "key": "horst2022"
+         },
+         {
+          "t": "text",
+          "v": "，是 2007 至 2009 年在帕默群岛三个岛屿上测量的 344 只企鹅，其中阿德利企鹅 152 只、帽带企鹅 68 只、巴布亚企鹅 124 只。"
+         }
+        ]
+       },
+       {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深（mm）和体重（g），按物种计算均值和标准差后比较。"
+         }
+        ]
+       },
+       {
+        "id": "b7",
+        "type": "heading",
+        "level": 1,
+        "text": "结果",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "结果"
+         }
+        ]
+       },
+       {
+        "id": "b8",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅、帽带企鹅和巴布亚企鹅的平均体重分别为 3701 g、3733 g 和 5076 g，平均喙长分别为 38.8 mm、48.8 mm 和 47.5 mm。"
+         }
+        ]
+       },
+       {
+        "id": "b9",
+        "type": "heading",
+        "level": 1,
+        "text": "讨论",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "讨论"
+         }
+        ]
+       },
+       {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小，平均 15.0 mm，另外两种都在 18.4 mm 左右。"
+         }
+        ]
+       }
+      ],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "changes": [
+      {
+       "id": "h1",
+       "kind": "replace",
+       "block_id": "b10",
+       "before": {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小。"
+         }
+        ]
+       },
+       "after": {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小，平均 15.0 mm，另外两种都在 18.4 mm 左右。"
+         }
+        ]
+       },
+       "state": "applied"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/history/13",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "from": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [
+       {
+        "id": "b1",
+        "type": "heading",
+        "level": 1,
+        "text": "引言",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "引言"
+         }
+        ]
+       },
+       {
+        "id": "b2",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅属有阿德利企鹅、帽带企鹅和巴布亚企鹅三个物种，在南极半岛一带同域繁殖"
+         },
+         {
+          "t": "cite",
+          "key": "gorman2014"
+         },
+         {
+          "t": "text",
+          "v": "。三者的喙形和体型不同，常用来讨论取食差异。"
+         }
+        ]
+       },
+       {
+        "id": "b3",
+        "type": "heading",
+        "level": 1,
+        "text": "数据与方法",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据与方法"
+         }
+        ]
+       },
+       {
+        "id": "b4",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据来自 R 的 penguins 数据集"
+         },
+         {
+          "t": "cite",
+          "key": "horst2022"
+         },
+         {
+          "t": "text",
+          "v": "，是 2007 至 2009 年在帕默群岛三个岛屿上测量的 344 只企鹅，其中阿德利企鹅 152 只、帽带企鹅 68 只、巴布亚企鹅 124 只。"
+         }
+        ]
+       },
+       {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深、鳍肢长和体重。喙长和喙深以毫米为单位，体重以克为单位，本文按物种分别计算均值和标准差，再对三个物种进行比较。"
+         }
+        ]
+       },
+       {
+        "id": "b6",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "有 2 只企鹅没有喙长、喙深和体重的测量值，分析时剔除，实际纳入 342 只；另有 11 只性别未知，因此本文不按性别分组。"
+         }
+        ]
+       },
+       {
+        "id": "b7",
+        "type": "heading",
+        "level": 1,
+        "text": "结果",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "结果"
+         }
+        ]
+       },
+       {
+        "id": "b8",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅、帽带企鹅和巴布亚企鹅的平均体重分别为 3701 g、3733 g 和 5076 g，平均喙长分别为 38.8 mm、48.8 mm 和 47.5 mm。"
+         }
+        ]
+       },
+       {
+        "id": "b9",
+        "type": "heading",
+        "level": 1,
+        "text": "讨论",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "讨论"
+         }
+        ]
+       },
+       {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小。"
+         }
+        ]
+       }
+      ],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "to": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [
+       {
+        "id": "b1",
+        "type": "heading",
+        "level": 1,
+        "text": "引言",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "引言"
+         }
+        ]
+       },
+       {
+        "id": "b2",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅属有阿德利企鹅、帽带企鹅和巴布亚企鹅三个物种，在南极半岛一带同域繁殖"
+         },
+         {
+          "t": "cite",
+          "key": "gorman2014"
+         },
+         {
+          "t": "text",
+          "v": "。三者的喙形和体型不同，常用来讨论取食差异。"
+         }
+        ]
+       },
+       {
+        "id": "b3",
+        "type": "heading",
+        "level": 1,
+        "text": "数据与方法",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据与方法"
+         }
+        ]
+       },
+       {
+        "id": "b4",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据来自 R 的 penguins 数据集"
+         },
+         {
+          "t": "cite",
+          "key": "horst2022"
+         },
+         {
+          "t": "text",
+          "v": "，是 2007 至 2009 年在帕默群岛三个岛屿上测量的 344 只企鹅，其中阿德利企鹅 152 只、帽带企鹅 68 只、巴布亚企鹅 124 只。"
+         }
+        ]
+       },
+       {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深（mm）和体重（g），按物种计算均值和标准差后比较。"
+         }
+        ]
+       },
+       {
+        "id": "b7",
+        "type": "heading",
+        "level": 1,
+        "text": "结果",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "结果"
+         }
+        ]
+       },
+       {
+        "id": "b8",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅、帽带企鹅和巴布亚企鹅的平均体重分别为 3701 g、3733 g 和 5076 g，平均喙长分别为 38.8 mm、48.8 mm 和 47.5 mm。"
+         }
+        ]
+       },
+       {
+        "id": "b9",
+        "type": "heading",
+        "level": 1,
+        "text": "讨论",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "讨论"
+         }
+        ]
+       },
+       {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小。"
+         }
+        ]
+       }
+      ],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "changes": [
+      {
+       "id": "h1",
+       "kind": "replace",
+       "block_id": "b5",
+       "before": {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深、鳍肢长和体重。喙长和喙深以毫米为单位，体重以克为单位，本文按物种分别计算均值和标准差，再对三个物种进行比较。"
+         }
+        ]
+       },
+       "after": {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深（mm）和体重（g），按物种计算均值和标准差后比较。"
+         }
+        ]
+       },
+       "state": "applied",
+       "reason": "合并单位说明，去掉重复的话。"
+      },
+      {
+       "id": "h2",
+       "kind": "delete",
+       "block_id": "b6",
+       "before": {
+        "id": "b6",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "有 2 只企鹅没有喙长、喙深和体重的测量值，分析时剔除，实际纳入 342 只；另有 11 只性别未知，因此本文不按性别分组。"
+         }
+        ]
+       },
+       "prev_id": "b5",
+       "next_id": "b7",
+       "state": "applied",
+       "reason": "按要求把这一节压缩到两段。"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/history/12",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "from": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "to": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [
+       {
+        "id": "b1",
+        "type": "heading",
+        "level": 1,
+        "text": "引言",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "引言"
+         }
+        ]
+       },
+       {
+        "id": "b2",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅属有阿德利企鹅、帽带企鹅和巴布亚企鹅三个物种，在南极半岛一带同域繁殖"
+         },
+         {
+          "t": "cite",
+          "key": "gorman2014"
+         },
+         {
+          "t": "text",
+          "v": "。三者的喙形和体型不同，常用来讨论取食差异。"
+         }
+        ]
+       },
+       {
+        "id": "b3",
+        "type": "heading",
+        "level": 1,
+        "text": "数据与方法",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据与方法"
+         }
+        ]
+       },
+       {
+        "id": "b4",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "数据来自 R 的 penguins 数据集"
+         },
+         {
+          "t": "cite",
+          "key": "horst2022"
+         },
+         {
+          "t": "text",
+          "v": "，是 2007 至 2009 年在帕默群岛三个岛屿上测量的 344 只企鹅，其中阿德利企鹅 152 只、帽带企鹅 68 只、巴布亚企鹅 124 只。"
+         }
+        ]
+       },
+       {
+        "id": "b5",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "每只企鹅记录喙长、喙深、鳍肢长和体重。喙长和喙深以毫米为单位，体重以克为单位，本文按物种分别计算均值和标准差，再对三个物种进行比较。"
+         }
+        ]
+       },
+       {
+        "id": "b6",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "有 2 只企鹅没有喙长、喙深和体重的测量值，分析时剔除，实际纳入 342 只；另有 11 只性别未知，因此本文不按性别分组。"
+         }
+        ]
+       },
+       {
+        "id": "b7",
+        "type": "heading",
+        "level": 1,
+        "text": "结果",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "结果"
+         }
+        ]
+       },
+       {
+        "id": "b8",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "阿德利企鹅、帽带企鹅和巴布亚企鹅的平均体重分别为 3701 g、3733 g 和 5076 g，平均喙长分别为 38.8 mm、48.8 mm 和 47.5 mm。"
+         }
+        ]
+       },
+       {
+        "id": "b9",
+        "type": "heading",
+        "level": 1,
+        "text": "讨论",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "讨论"
+         }
+        ]
+       },
+       {
+        "id": "b10",
+        "type": "paragraph",
+        "inlines": [
+         {
+          "t": "text",
+          "v": "巴布亚企鹅体重最大，喙深却最小。"
+         }
+        ]
+       }
+      ],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "changes": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/history/11",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "from": null,
+     "to": {
+      "structVersion": 1,
+      "targetTemplate": "article",
+      "frontMatter": {
+       "title": "阿德利企鹅属三个物种的喙形与体重差异",
+       "abstract": "本文用帕默群岛 344 只企鹅的公开测量数据，比较阿德利企鹅、帽带企鹅和巴布亚企鹅的喙长、喙深与体重。巴布亚企鹅平均体重 5076 g，明显高于另外两种；帽带企鹅与阿德利企鹅体重接近，喙长相差约 10 mm。",
+       "keywords": [
+        "企鹅",
+        "喙形",
+        "体重"
+       ]
+      },
+      "body": [],
+      "bibliography": {
+       "gorman2014": "@article{gorman2014,\n  author = {Gorman, Kristen B. and Williams, Tony D. and Fraser, William R.},\n  title = {Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)},\n  journal = {PLoS ONE},\n  year = {2014},\n  volume = {9},\n  number = {3},\n  pages = {e90081}\n}",
+       "horst2022": "@article{horst2022,\n  author = {Horst, Allison M. and Hill, Alison Presmanes and Gorman, Kristen B.},\n  title = {Palmer Archipelago Penguins Data in the palmerpenguins R Package},\n  journal = {The R Journal},\n  year = {2022},\n  volume = {14},\n  number = {1},\n  pages = {244--254}\n}"
+      }
+     },
+     "changes": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/review",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "review": null
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/prism/projects/401/conversations",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "sessions": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 401,
+       "user_id": 9001,
+       "title": "企鹅喙形与体重",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-18T01:10:00.000Z",
+       "updated_at": "2026-12-20T07:25:00.000Z",
+       "paper_count": 2,
+       "material_count": 0,
+       "has_manuscript": true,
+       "activity_at": "2026-12-20T07:25:00.000Z"
+      }
+     ],
+     "pagination": {
+      "page": 1,
+      "page_size": 50,
+      "total": 1,
+      "total_pages": 1
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/401",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 401,
+     "user_id": 9001,
+     "title": "企鹅喙形与体重",
+     "icon": "",
+     "icon_color": "",
+     "pinned_at": null,
+     "is_default": false,
+     "created_at": "2026-12-18T01:10:00.000Z",
+     "updated_at": "2026-12-20T07:25:00.000Z",
+     "paper_count": 2,
+     "material_count": 0,
+     "has_manuscript": true,
+     "activity_at": "2026-12-20T07:25:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/401/library/status",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "sources": [],
+     "summary": {
+      "total": 0,
+      "ready": 0,
+      "pending": 0,
+      "metadata_only": 0,
+      "attention": 0,
+      "skipped": 0
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [],
+     "pagination": {
+      "page": 1,
+      "page_size": 50,
+      "total": 0,
+      "total_pages": 0
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/401/materials",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  }
+ ],
+ "session": {
+  "sessionId": "claw-demo-prism-history",
+  "title": "修改记录演示",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-22T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "page": {
+  "path": "/settings/security",
+  "title": "账户安全与登录",
+  "shots": [
+   {
+    "anchor": "账户安全与登录页：“邮箱、手机与密码”里列出当前邮箱，右侧是“更换”"
+   },
+   {
+    "anchor": "“更换邮箱”弹窗：上半部分验证当前邮箱，下半部分填新邮箱和它的验证码",
+    "click": "更换"
+   },
+   {
+    "anchor": "点当前邮箱旁的“获取验证码”后，按钮开始倒计时",
+    "click": "获取验证码"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-change-email",
+  "title": "更换邮箱示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-22T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "linyu@university.example",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/connections",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "connections": [
+      {
+       "provider": "email",
+       "bound": true
+      },
+      {
+       "provider": "phone",
+       "bound": false
+      },
+      {
+       "provider": "wechat",
+       "bound": true,
+       "display_name": "林屿",
+       "created_at": "2026-03-02T02:20:00.000Z"
+      }
+     ],
+     "login_methods_count": 2
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/oauth/apps",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/result-shares",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/user/send-code",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  }
+ ]
+}
