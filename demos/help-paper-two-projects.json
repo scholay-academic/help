@@ -1,0 +1,744 @@
+{
+ "page": {
+  "path": "/search?mode=classic&src=olx&q=PRISMA%202020%20statement",
+  "title": "文献搜索 · 加入我的资源",
+  "shots": [
+   {
+    "anchor": "搜索结果：前两条题名相同，期刊分别是 BMJ 和 Systematic Reviews，每条下面有“加入我的资源”"
+   },
+   {
+    "anchor": "“加入我的资源”选择器：列出两个项目，都没有勾选",
+    "click": "加入我的资源"
+   },
+   {
+    "anchor": "选择器里勾选了第一个项目",
+    "click": "老年人跌倒预防系统综述"
+   },
+   {
+    "anchor": "选择器里两个项目都已勾选，下方写着“已选 2 个项目”",
+    "click": "失眠认知行为治疗系统综述"
+   },
+   {
+    "anchor": "点“加入”后提示“已加入 2 个项目”，第一条的按钮变成“已加入”",
+    "click": "加入"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-two-projects",
+  "title": "文献归入项目示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-23T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/invite/campaign",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "enabled": false
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/papers/search",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "data": {
+      "total": 3,
+      "offset": 0,
+      "data": [
+       {
+        "paperId": "olx:W3118615836",
+        "source": "olx",
+        "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+        "abstract": "The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement, published in 2009, was designed to help systematic reviewers transparently report why the review was done, what the authors did, and what they found. Over the past decade, advances in systematic review methodology and terminology have necessitated an update to the guideline. The PRISMA 2020 statement replaces the 2009 statement and includes new reporting guidance that reflects advances in methods to identify, select, appraise, and synthesise studies. The structure and presentation of the items have been modified to facilitate implementation. In this article, we present the PRISMA 2020 27-item checklist, an expanded checklist that details reporting recommendations for each item, the PRISMA 2020 abstract checklist, and the revised flow diagrams for original and updated reviews.",
+        "year": 2021,
+        "publicationDate": "2021-03-29",
+        "venue": "BMJ",
+        "citationCount": 173867,
+        "isOpenAccess": true,
+        "openAccessPdf": {
+         "url": "https://www.bmj.com/content/bmj/372/bmj.n71.full.pdf"
+        },
+        "authors": [
+         {
+          "name": "Matthew James Page"
+         },
+         {
+          "name": "Joanne E. McKenzie"
+         },
+         {
+          "name": "Patrick M.M. Bossuyt"
+         },
+         {
+          "name": "Isabelle Boutron"
+         },
+         {
+          "name": "Tammy C Hoffmann"
+         },
+         {
+          "name": "Cynthia D. Mulrow"
+         },
+         {
+          "name": "Larissa Shamseer"
+         },
+         {
+          "name": "Jennifer Marie Tetzlaff"
+         },
+         {
+          "name": "Elie A. Akl"
+         },
+         {
+          "name": "Sue Brennan"
+         },
+         {
+          "name": "Roger Chou"
+         },
+         {
+          "name": "Julie Glanville"
+         },
+         {
+          "name": "Jeremy Grimshaw"
+         },
+         {
+          "name": "Asbjørn Hróbjartsson"
+         },
+         {
+          "name": "Manoj Mathew Lalu"
+         },
+         {
+          "name": "Tianjing Li"
+         },
+         {
+          "name": "Elizabeth Loder"
+         },
+         {
+          "name": "Evan Mayo‐Wilson"
+         },
+         {
+          "name": "Steve J McDonald"
+         },
+         {
+          "name": "Luke Aidan McGuinness"
+         },
+         {
+          "name": "Lesley A. Stewart"
+         },
+         {
+          "name": "James Thomas"
+         },
+         {
+          "name": "Andrea C. Tricco"
+         },
+         {
+          "name": "Vivian Andrea Welch"
+         },
+         {
+          "name": "Penny F. Whiting"
+         },
+         {
+          "name": "David Moher"
+         }
+        ],
+        "externalIds": {
+         "DOI": "10.1136/bmj.n71"
+        },
+        "isFavorited": false
+       },
+       {
+        "paperId": "olx:W3144543375",
+        "source": "olx",
+        "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+        "abstract": "The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement, published in 2009, was designed to help systematic reviewers transparently report why the review was done, what the authors did, and what they found. Over the past decade, advances in systematic review methodology and terminology have necessitated an update to the guideline. The PRISMA 2020 statement replaces the 2009 statement and includes new reporting guidance that reflects advances in methods to identify, select, appraise, and synthesise studies. The structure and presentation of the items have been modified to facilitate implementation. In this article, we present the PRISMA 2020 27-item checklist, an expanded checklist that details reporting recommendations for each item, the PRISMA 2020 abstract checklist, and the revised flow diagrams for original and updated reviews. In order to encourage its wide dissemination this article is freely accessible on BMJ, PLOS Medicine, Journal of Clinical Epidemiology and International Journal of Surgery journal websites.",
+        "year": 2021,
+        "publicationDate": "2021-03-29",
+        "venue": "Systematic Reviews",
+        "citationCount": 16204,
+        "isOpenAccess": true,
+        "openAccessPdf": {
+         "url": "https://systematicreviewsjournal.biomedcentral.com/track/pdf/10.1186/s13643-021-01626-4"
+        },
+        "authors": [
+         {
+          "name": "Matthew James Page"
+         },
+         {
+          "name": "Joanne E. McKenzie"
+         },
+         {
+          "name": "Patrick M.M. Bossuyt"
+         },
+         {
+          "name": "Isabelle Boutron"
+         },
+         {
+          "name": "Tammy C Hoffmann"
+         },
+         {
+          "name": "Cynthia D. Mulrow"
+         },
+         {
+          "name": "Larissa Shamseer"
+         },
+         {
+          "name": "Jennifer Marie Tetzlaff"
+         },
+         {
+          "name": "Elie A. Akl"
+         },
+         {
+          "name": "Sue Brennan"
+         },
+         {
+          "name": "Roger Chou"
+         },
+         {
+          "name": "Julie Glanville"
+         },
+         {
+          "name": "Jeremy Grimshaw"
+         },
+         {
+          "name": "Asbjørn Hróbjartsson"
+         },
+         {
+          "name": "Manoj Mathew Lalu"
+         },
+         {
+          "name": "Tianjing Li"
+         },
+         {
+          "name": "Elizabeth Loder"
+         },
+         {
+          "name": "Evan Mayo‐Wilson"
+         },
+         {
+          "name": "Steve J McDonald"
+         },
+         {
+          "name": "Luke Aidan McGuinness"
+         },
+         {
+          "name": "Lesley A. Stewart"
+         },
+         {
+          "name": "James Thomas"
+         },
+         {
+          "name": "Andrea C. Tricco"
+         },
+         {
+          "name": "Vivian Andrea Welch"
+         },
+         {
+          "name": "Penny F. Whiting"
+         },
+         {
+          "name": "David Moher"
+         }
+        ],
+        "externalIds": {
+         "DOI": "10.1186/s13643-021-01626-4"
+        },
+        "isFavorited": false
+       },
+       {
+        "paperId": "olx:W3123893780",
+        "source": "olx",
+        "title": "PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting systematic reviews",
+        "abstract": "The methods and results of systematic reviews should be reported in sufficient detail to allow users to assess the trustworthiness and applicability of the review findings. The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement was developed to facilitate transparent and complete reporting of systematic reviews and has been updated (to PRISMA 2020) to reflect recent advances in systematic review methodology and terminology. Here, we present the explanation and elaboration paper for PRISMA 2020, where we explain why reporting of each item is recommended, present bullet points that detail the reporting recommendations, and present examples from published reviews. We hope that changes to the content and structure of PRISMA 2020 will facilitate uptake of the guideline and lead to more transparent, complete, and accurate reporting of systematic reviews.",
+        "year": 2021,
+        "publicationDate": "2021-03-29",
+        "venue": "BMJ",
+        "citationCount": 16903,
+        "isOpenAccess": true,
+        "openAccessPdf": {
+         "url": "https://www.bmj.com/content/bmj/372/bmj.n160.full.pdf"
+        },
+        "authors": [
+         {
+          "name": "Matthew James Page"
+         },
+         {
+          "name": "David Moher"
+         },
+         {
+          "name": "Patrick M.M. Bossuyt"
+         },
+         {
+          "name": "Isabelle Boutron"
+         },
+         {
+          "name": "Tammy C Hoffmann"
+         },
+         {
+          "name": "Cynthia D. Mulrow"
+         },
+         {
+          "name": "Larissa Shamseer"
+         },
+         {
+          "name": "Jennifer Marie Tetzlaff"
+         },
+         {
+          "name": "Elie A. Akl"
+         },
+         {
+          "name": "Sue Brennan"
+         },
+         {
+          "name": "Roger Chou"
+         },
+         {
+          "name": "Julie Glanville"
+         },
+         {
+          "name": "Jeremy Grimshaw"
+         },
+         {
+          "name": "Asbjørn Hróbjartsson"
+         },
+         {
+          "name": "Manoj Mathew Lalu"
+         },
+         {
+          "name": "Tianjing Li"
+         },
+         {
+          "name": "Elizabeth Loder"
+         },
+         {
+          "name": "Evan Mayo‐Wilson"
+         },
+         {
+          "name": "Steve J McDonald"
+         },
+         {
+          "name": "Luke Aidan McGuinness"
+         },
+         {
+          "name": "Lesley A. Stewart"
+         },
+         {
+          "name": "James Thomas"
+         },
+         {
+          "name": "Andrea C. Tricco"
+         },
+         {
+          "name": "Vivian Andrea Welch"
+         },
+         {
+          "name": "Penny F. Whiting"
+         },
+         {
+          "name": "Joanne E. McKenzie"
+         }
+        ],
+        "externalIds": {
+         "DOI": "10.1136/bmj.n160"
+        },
+        "isFavorited": false
+       }
+      ]
+     },
+     "originalQuery": "PRISMA 2020 statement",
+     "actualQuery": "PRISMA 2020 statement",
+     "searchSuggestions": [],
+     "hasSuggestions": false,
+     "searchStrategy": "exact"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 400,
+       "user_id": 9001,
+       "title": "默认文件夹",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": true,
+       "created_at": "2026-12-23T01:00:00.000Z",
+       "updated_at": "2026-12-23T01:00:00.000Z",
+       "paper_count": 0,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-23T01:00:00.000Z"
+      },
+      {
+       "id": 401,
+       "user_id": 9001,
+       "title": "老年人跌倒预防系统综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-23T01:00:00.000Z",
+       "updated_at": "2026-12-23T01:00:00.000Z",
+       "paper_count": 2,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-23T01:00:00.000Z"
+      },
+      {
+       "id": 402,
+       "user_id": 9001,
+       "title": "失眠认知行为治疗系统综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-23T01:00:00.000Z",
+       "updated_at": "2026-12-23T01:00:00.000Z",
+       "paper_count": 1,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-23T01:00:00.000Z"
+      }
+     ],
+     "paper_total": 3,
+     "default_project_id": 400,
+     "unassigned_count": 0
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 4201,
+     "project_ids": [
+      401,
+      402
+     ],
+     "source": "olx",
+     "source_paper_id": "olx:W3118615836",
+     "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+     "authors": [
+      {
+       "name": "Matthew James Page"
+      },
+      {
+       "name": "Joanne E. McKenzie"
+      },
+      {
+       "name": "Patrick M.M. Bossuyt"
+      },
+      {
+       "name": "Isabelle Boutron"
+      },
+      {
+       "name": "Tammy C Hoffmann"
+      },
+      {
+       "name": "Cynthia D. Mulrow"
+      },
+      {
+       "name": "Larissa Shamseer"
+      },
+      {
+       "name": "Jennifer Marie Tetzlaff"
+      },
+      {
+       "name": "Elie A. Akl"
+      },
+      {
+       "name": "Sue Brennan"
+      },
+      {
+       "name": "Roger Chou"
+      },
+      {
+       "name": "Julie Glanville"
+      },
+      {
+       "name": "Jeremy Grimshaw"
+      },
+      {
+       "name": "Asbjørn Hróbjartsson"
+      },
+      {
+       "name": "Manoj Mathew Lalu"
+      },
+      {
+       "name": "Tianjing Li"
+      },
+      {
+       "name": "Elizabeth Loder"
+      },
+      {
+       "name": "Evan Mayo‐Wilson"
+      },
+      {
+       "name": "Steve J McDonald"
+      },
+      {
+       "name": "Luke Aidan McGuinness"
+      },
+      {
+       "name": "Lesley A. Stewart"
+      },
+      {
+       "name": "James Thomas"
+      },
+      {
+       "name": "Andrea C. Tricco"
+      },
+      {
+       "name": "Vivian Andrea Welch"
+      },
+      {
+       "name": "Penny F. Whiting"
+      },
+      {
+       "name": "David Moher"
+      }
+     ],
+     "abstract": "The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement, published in 2009, was designed to help systematic reviewers transparently report why the review was done, what the authors did, and what they found. Over the past decade, advances in systematic review methodology and terminology have necessitated an update to the guideline. The PRISMA 2020 statement replaces the 2009 statement and includes new reporting guidance that reflects advances in methods to identify, select, appraise, and synthesise studies. The structure and presentation of the items have been modified to facilitate implementation. In this article, we present the PRISMA 2020 27-item checklist, an expanded checklist that details reporting recommendations for each item, the PRISMA 2020 abstract checklist, and the revised flow diagrams for original and updated reviews.",
+     "year": 2021,
+     "venue": "BMJ",
+     "doi": "10.1136/bmj.n71",
+     "citation_count": 173867,
+     "link_state": "linked",
+     "origin": "search",
+     "created_at": "2026-12-23T02:10:00.000Z",
+     "updated_at": "2026-12-23T02:10:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 4201,
+       "project_ids": [
+        401,
+        402
+       ],
+       "source": "olx",
+       "source_paper_id": "olx:W3118615836",
+       "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+       "authors": [
+        {
+         "name": "Matthew James Page"
+        },
+        {
+         "name": "Joanne E. McKenzie"
+        },
+        {
+         "name": "Patrick M.M. Bossuyt"
+        },
+        {
+         "name": "Isabelle Boutron"
+        },
+        {
+         "name": "Tammy C Hoffmann"
+        },
+        {
+         "name": "Cynthia D. Mulrow"
+        },
+        {
+         "name": "Larissa Shamseer"
+        },
+        {
+         "name": "Jennifer Marie Tetzlaff"
+        },
+        {
+         "name": "Elie A. Akl"
+        },
+        {
+         "name": "Sue Brennan"
+        },
+        {
+         "name": "Roger Chou"
+        },
+        {
+         "name": "Julie Glanville"
+        },
+        {
+         "name": "Jeremy Grimshaw"
+        },
+        {
+         "name": "Asbjørn Hróbjartsson"
+        },
+        {
+         "name": "Manoj Mathew Lalu"
+        },
+        {
+         "name": "Tianjing Li"
+        },
+        {
+         "name": "Elizabeth Loder"
+        },
+        {
+         "name": "Evan Mayo‐Wilson"
+        },
+        {
+         "name": "Steve J McDonald"
+        },
+        {
+         "name": "Luke Aidan McGuinness"
+        },
+        {
+         "name": "Lesley A. Stewart"
+        },
+        {
+         "name": "James Thomas"
+        },
+        {
+         "name": "Andrea C. Tricco"
+        },
+        {
+         "name": "Vivian Andrea Welch"
+        },
+        {
+         "name": "Penny F. Whiting"
+        },
+        {
+         "name": "David Moher"
+        }
+       ],
+       "abstract": "The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement, published in 2009, was designed to help systematic reviewers transparently report why the review was done, what the authors did, and what they found. Over the past decade, advances in systematic review methodology and terminology have necessitated an update to the guideline. The PRISMA 2020 statement replaces the 2009 statement and includes new reporting guidance that reflects advances in methods to identify, select, appraise, and synthesise studies. The structure and presentation of the items have been modified to facilitate implementation. In this article, we present the PRISMA 2020 27-item checklist, an expanded checklist that details reporting recommendations for each item, the PRISMA 2020 abstract checklist, and the revised flow diagrams for original and updated reviews.",
+       "year": 2021,
+       "venue": "BMJ",
+       "doi": "10.1136/bmj.n71",
+       "citation_count": 173867,
+       "link_state": "linked",
+       "origin": "search",
+       "created_at": "2026-12-23T02:10:00.000Z",
+       "updated_at": "2026-12-23T02:10:00.000Z"
+      }
+     ],
+     "total": 3
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/user/library/check",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "saved": {
+      "olx:W3118615836": true
+     },
+     "rows": {
+      "olx:W3118615836": {
+       "paper_id": 4201,
+       "project_ids": [
+        401,
+        402
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  }
+ ]
+}

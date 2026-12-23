@@ -1,0 +1,445 @@
+{
+ "page": {
+  "path": "/library/401?tab=papers",
+  "title": "我的资源 · 项目文献集",
+  "shots": [
+   {
+    "anchor": "项目“老年人跌倒预防系统综述”的文献集：第一篇写着 DOI 10.1136/bmj.n71，操作行末尾有另一个项目“失眠认知行为治疗系统综述”的标签",
+    "click": "文献集"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-project-papers",
+  "title": "项目文献集示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-23T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/invite/campaign",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "enabled": false
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 400,
+       "user_id": 9001,
+       "title": "默认文件夹",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": true,
+       "created_at": "2026-12-23T01:00:00.000Z",
+       "updated_at": "2026-12-23T01:00:00.000Z",
+       "paper_count": 0,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-23T01:00:00.000Z"
+      },
+      {
+       "id": 401,
+       "user_id": 9001,
+       "title": "老年人跌倒预防系统综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-23T01:00:00.000Z",
+       "updated_at": "2026-12-23T01:00:00.000Z",
+       "paper_count": 3,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-23T01:00:00.000Z"
+      },
+      {
+       "id": 402,
+       "user_id": 9001,
+       "title": "失眠认知行为治疗系统综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-23T01:00:00.000Z",
+       "updated_at": "2026-12-23T01:00:00.000Z",
+       "paper_count": 2,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-23T01:00:00.000Z"
+      }
+     ],
+     "paper_total": 4,
+     "default_project_id": 400,
+     "unassigned_count": 0
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/401",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 401,
+     "user_id": 9001,
+     "title": "老年人跌倒预防系统综述",
+     "icon": "",
+     "icon_color": "",
+     "pinned_at": null,
+     "is_default": false,
+     "created_at": "2026-12-23T01:00:00.000Z",
+     "updated_at": "2026-12-23T01:00:00.000Z",
+     "paper_count": 3,
+     "material_count": 0,
+     "has_manuscript": false,
+     "activity_at": "2026-12-23T01:00:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 4201,
+       "project_ids": [
+        401,
+        402
+       ],
+       "source": "olx",
+       "source_paper_id": "olx:W3118615836",
+       "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+       "authors": [
+        {
+         "name": "Matthew James Page"
+        },
+        {
+         "name": "Joanne E. McKenzie"
+        },
+        {
+         "name": "Patrick M.M. Bossuyt"
+        },
+        {
+         "name": "Isabelle Boutron"
+        },
+        {
+         "name": "Tammy C Hoffmann"
+        },
+        {
+         "name": "Cynthia D. Mulrow"
+        },
+        {
+         "name": "Larissa Shamseer"
+        },
+        {
+         "name": "Jennifer Marie Tetzlaff"
+        },
+        {
+         "name": "Elie A. Akl"
+        },
+        {
+         "name": "Sue Brennan"
+        },
+        {
+         "name": "Roger Chou"
+        },
+        {
+         "name": "Julie Glanville"
+        },
+        {
+         "name": "Jeremy Grimshaw"
+        },
+        {
+         "name": "Asbjørn Hróbjartsson"
+        },
+        {
+         "name": "Manoj Mathew Lalu"
+        },
+        {
+         "name": "Tianjing Li"
+        },
+        {
+         "name": "Elizabeth Loder"
+        },
+        {
+         "name": "Evan Mayo‐Wilson"
+        },
+        {
+         "name": "Steve J McDonald"
+        },
+        {
+         "name": "Luke Aidan McGuinness"
+        },
+        {
+         "name": "Lesley A. Stewart"
+        },
+        {
+         "name": "James Thomas"
+        },
+        {
+         "name": "Andrea C. Tricco"
+        },
+        {
+         "name": "Vivian Andrea Welch"
+        },
+        {
+         "name": "Penny F. Whiting"
+        },
+        {
+         "name": "David Moher"
+        }
+       ],
+       "abstract": "The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA) statement, published in 2009, was designed to help systematic reviewers transparently report why the review was done, what the authors did, and what they found. Over the past decade, advances in systematic review methodology and terminology have necessitated an update to the guideline. The PRISMA 2020 statement replaces the 2009 statement and includes new reporting guidance that reflects advances in methods to identify, select, appraise, and synthesise studies. The structure and presentation of the items have been modified to facilitate implementation. In this article, we present the PRISMA 2020 27-item checklist, an expanded checklist that details reporting recommendations for each item, the PRISMA 2020 abstract checklist, and the revised flow diagrams for original and updated reviews.",
+       "year": 2021,
+       "venue": "BMJ",
+       "doi": "10.1136/bmj.n71",
+       "citation_count": 173867,
+       "link_state": "linked",
+       "origin": "search",
+       "created_at": "2026-12-23T02:10:00.000Z",
+       "updated_at": "2026-12-23T02:10:00.000Z"
+      },
+      {
+       "id": 4188,
+       "project_ids": [
+        401
+       ],
+       "source": "olx",
+       "source_paper_id": "olx:W2556187753",
+       "title": "Exercise for preventing falls in older people living in the community",
+       "authors": [
+        {
+         "name": "Catherine Sherrington"
+        },
+        {
+         "name": "Nicola Fairhall"
+        },
+        {
+         "name": "Geraldine Wallbank"
+        },
+        {
+         "name": "Anne C. Tiedemann"
+        },
+        {
+         "name": "Zoe A Michaleff"
+        },
+        {
+         "name": "Kirsten Howard"
+        },
+        {
+         "name": "Lindy Maxted Clemson"
+        },
+        {
+         "name": "Sally L Hopewell"
+        },
+        {
+         "name": "Sarah E Lamb"
+        }
+       ],
+       "abstract": "BACKGROUND: At least one-third of community-dwelling people over 65 years of age fall each year. Exercises that target balance, gait and muscle strength have been found to prevent falls in these people. An up-to-date synthesis of the evidence is important given the major long-term consequences associated with falls and fall-related injuries OBJECTIVES: To assess the effects (benefits and harms) of exercise interventions for preventing falls in older people living in the community. SEARCH METHODS: We searched CENTRAL, MEDLINE, Embase, three other databases and two trial registers up to 2 May 2018, together with reference checking and contact with study authors to identify additional studies. SELECTION CRITERIA: We included randomised controlled trials (RCTs) evaluating the effects of any form of exercise as a single intervention on falls in people aged 60+ years living in the community. We excluded trials focused on particular conditions, such as stroke. DATA COLLECTION AND ANALYSIS: We used standard methodological procedures expected by Cochrane. Our primary outcome was rate of falls. MAIN RESULTS: We included 108 RCTs with 23,407 participants living in the community in 25 countries. There were nine cluster-RCTs. On average, participants were 76 years old and 77% were women. Most trials had unclear or high risk of bias for one or more items. Results from four trials focusing on people who had been recently discharged from hospital and from comparisons of different exercises are not described here. Exercise (all types) versus control Eighty-one trials (19,684 participants) compared exercise (all types) with control intervention (one not thought to reduce falls). Exercise reduces the rate of falls by 23% (rate ratio (RaR) 0.77, 95% confidence interval (CI) 0.71 to 0.83; 12,981 participants, 59 studies; high-certainty evidence). Based on an illustrative risk of 850 falls in 1000 people followed over one year (data based on control group risk data from the 59 studies), this equates to 195 (95% CI 144 to 246) fewer falls in the exercise group. Exercise also reduces the number of people experiencing one or more falls by 15% (risk ratio (RR) 0.85, 95% CI 0.81 to 0.89; 13,518 participants, 63 studies; high-certainty evidence). Based on an illustrative risk of 480 fallers in 1000 people followed over one year (data based on control group risk data from the 63 studies), this equates to 72 (95% CI 52 to 91) fewer fallers in the exercise group. Subgroup analyses showed no evidence of a difference in effect on both falls outcomes according to whether trials selected participants at increased risk of falling or not. The findings for other outcomes are less certain, reflecting in part the relatively low number of studies and participants. Exercise may reduce the number of people experiencing one or more fall-related fractures (RR 0.73, 95% CI 0.56 to 0.95; 4047 participants, 10 studies; low-certainty evidence) and the number of people experiencing one or more falls requiring medical attention (RR 0.61, 95% CI 0.47 to 0.79; 1019 participants, 5 studies; low-certainty evidence). The effect of exercise on the number of people who experience one or more falls requiring hospital admission is unclear (RR 0.78, 95% CI 0.51 to 1.18; 1705 participants, 2 studies, very low-certainty evidence). Exercise may make little important difference to health-related quality of life: conversion of the pooled result (standardised mean difference (SMD) -0.03, 95% CI -0.10 to 0.04; 3172 participants, 15 studies; low-certainty evidence) to the EQ-5D and SF-36 scores showed the respective 95% CIs were much smaller than minimally important differences for both scales. Adverse events were reported to some degree in 27 trials (6019 participants) but were monitored closely in both exercise and control groups in only one trial. Fourteen trials reported no adverse events. Aside from two serious adverse events (one pelvic stress fracture and one inguinal hernia surgery) reported in one trial, the remainder were non-serious adverse events, primarily of a musculoskeletal nature. There was a median of three events (range 1 to 26) in the exercise groups. Different exercise types versus controlDifferent forms of exercise had different impacts on falls (test for subgroup differences, rate of falls: P = 0.004, I² = 71%). Compared with control, balance and functional exercises reduce the rate of falls by 24% (RaR 0.76, 95% CI 0.70 to 0.81; 7920 participants, 39 studies; high-certainty evidence) and the number of people experiencing one or more falls by 13% (RR 0.87, 95% CI 0.82 to 0.91; 8288 participants, 37 studies; high-certainty evidence). Multiple types of exercise (most commonly balance and functional exercises plus resistance exercises) probably reduce the rate of falls by 34% (RaR 0.66, 95% CI 0.50 to 0.88; 1374 participants, 11 studies; moderate-certainty evidence) and the number of people experiencing one or more falls by 22% (RR 0.78, 95% CI 0.64 to 0.96; 1623 participants, 17 studies; moderate-certainty evidence). Tai Chi may reduce the rate of falls by 19% (RaR 0.81, 95% CI 0.67 to 0.99; 2655 participants, 7 studies; low-certainty evidence) as well as reducing the number of people who experience falls by 20% (RR 0.80, 95% CI 0.70 to 0.91; 2677 participants, 8 studies; high-certainty evidence). We are uncertain of the effects of programmes that are primarily resistance training, or dance or walking programmes on the rate of falls and the number of people who experience falls. No trials compared flexibility or endurance exercise versus control. AUTHORS' CONCLUSIONS: Exercise programmes reduce the rate of falls and the number of people experiencing falls in older people living in the community (high-certainty evidence). The effects of such exercise programmes are uncertain for other non-falls outcomes. Where reported, adverse events were predominantly non-serious. Exercise programmes that reduce falls primarily involve balance and functional exercises, while programmes that probably reduce falls include multiple exercise categories (typically balance and functional exercises plus resistance exercises). Tai Chi may also prevent falls but we are uncertain of the effect of resistance exercise (without balance and functional exercises), dance, or walking on the rate of falls.",
+       "year": 2019,
+       "venue": "Cochrane Database of Systematic Reviews",
+       "doi": "10.1002/14651858.CD012424.pub2",
+       "citation_count": 2115,
+       "link_state": "linked",
+       "origin": "search",
+       "created_at": "2026-12-18T03:00:00.000Z",
+       "updated_at": "2026-12-18T03:00:00.000Z"
+      },
+      {
+       "id": 4187,
+       "project_ids": [
+        401
+       ],
+       "source": "olx",
+       "source_paper_id": "olx:W2101076802",
+       "title": "Interventions for preventing falls in older people living in the community",
+       "authors": [
+        {
+         "name": "Lesley Diane Gillespie"
+        },
+        {
+         "name": "M. Clare Robertson"
+        },
+        {
+         "name": "William John Gillespie"
+        },
+        {
+         "name": "Catherine Sherrington"
+        },
+        {
+         "name": "Simon Gates"
+        },
+        {
+         "name": "Lindy Maxted Clemson"
+        },
+        {
+         "name": "Sarah E Lamb"
+        }
+       ],
+       "abstract": "BACKGROUND: Approximately 30% of people over 65 years of age living in the community fall each year. This is an update of a Cochrane review first published in 2009. OBJECTIVES: To assess the effects of interventions designed to reduce the incidence of falls in older people living in the community. SEARCH METHODS: We searched the Cochrane Bone, Joint and Muscle Trauma Group Specialised Register (February 2012), CENTRAL (The Cochrane Library 2012, Issue 3), MEDLINE (1946 to March 2012), EMBASE (1947 to March 2012), CINAHL (1982 to February 2012), and online trial registers. SELECTION CRITERIA: Randomised trials of interventions to reduce falls in community-dwelling older people. DATA COLLECTION AND ANALYSIS: Two review authors independently assessed risk of bias and extracted data. We used a rate ratio (RaR) and 95% confidence interval (CI) to compare the rate of falls (e.g. falls per person year) between intervention and control groups. For risk of falling, we used a risk ratio (RR) and 95% CI based on the number of people falling (fallers) in each group. We pooled data where appropriate. MAIN RESULTS: We included 159 trials with 79,193 participants. Most trials compared a fall prevention intervention with no intervention or an intervention not expected to reduce falls. The most common interventions tested were exercise as a single intervention (59 trials) and multifactorial programmes (40 trials). Sixty-two per cent (99/159) of trials were at low risk of bias for sequence generation, 60% for attrition bias for falls (66/110), 73% for attrition bias for fallers (96/131), and only 38% (60/159) for allocation concealment. Multiple-component group exercise significantly reduced rate of falls (RaR 0.71, 95% CI 0.63 to 0.82; 16 trials; 3622 participants) and risk of falling (RR 0.85, 95% CI 0.76 to 0.96; 22 trials; 5333 participants), as did multiple-component home-based exercise (RaR 0.68, 95% CI 0.58 to 0.80; seven trials; 951 participants and RR 0.78, 95% CI 0.64 to 0.94; six trials; 714 participants). For Tai Chi, the reduction in rate of falls bordered on statistical significance (RaR 0.72, 95% CI 0.52 to 1.00; five trials; 1563 participants) but Tai Chi did significantly reduce risk of falling (RR 0.71, 95% CI 0.57 to 0.87; six trials; 1625 participants). Multifactorial interventions, which include individual risk assessment, reduced rate of falls (RaR 0.76, 95% CI 0.67 to 0.86; 19 trials; 9503 participants), but not risk of falling (RR 0.93, 95% CI 0.86 to 1.02; 34 trials; 13,617 participants). Overall, vitamin D did not reduce rate of falls (RaR 1.00, 95% CI 0.90 to 1.11; seven trials; 9324 participants) or risk of falling (RR 0.96, 95% CI 0.89 to 1.03; 13 trials; 26,747 participants), but may do so in people with lower vitamin D levels before treatment. Home safety assessment and modification interventions were effective in reducing rate of falls (RR 0.81, 95% CI 0.68 to 0.97; six trials; 4208 participants) and risk of falling (RR 0.88, 95% CI 0.80 to 0.96; seven trials; 4051 participants). These interventions were more effective in people at higher risk of falling, including those with severe visual impairment. Home safety interventions appear to be more effective when delivered by an occupational therapist. An intervention to treat vision problems (616 participants) resulted in a significant increase in the rate of falls (RaR 1.57, 95% CI 1.19 to 2.06) and risk of falling (RR 1.54, 95% CI 1.24 to 1.91). When regular wearers of multifocal glasses (597 participants) were given single lens glasses, all falls and outside falls were significantly reduced in the subgroup that regularly took part in outside activities. Conversely, there was a significant increase in outside falls in intervention group participants who took part in little outside activity. Pacemakers reduced rate of falls in people with carotid sinus hypersensitivity (RaR 0.73, 95% CI 0.57 to 0.93; three trials; 349 participants) but not risk of falling. First eye cataract surgery in women reduced rate of falls (RaR 0.66, 95% CI 0.45 to 0.95; one trial; 306 participants), but second eye cataract surgery did not. Gradual withdrawal of psychotropic medication reduced rate of falls (RaR 0.34, 95% CI 0.16 to 0.73; one trial; 93 participants), but not risk of falling. A prescribing modification programme for primary care physicians significantly reduced risk of falling (RR 0.61, 95% CI 0.41 to 0.91; one trial; 659 participants). An anti-slip shoe device reduced rate of falls in icy conditions (RaR 0.42, 95% CI 0.22 to 0.78; one trial; 109 participants). One trial (305 participants) comparing multifaceted podiatry including foot and ankle exercises with standard podiatry in people with disabling foot pain significantly reduced the rate of falls (RaR 0.64, 95% CI 0.45 to 0.91) but not the risk of falling. There is no evidence of effect for cognitive behavioural interventions on rate of falls (RaR 1.00, 95% CI 0.37 to 2.72; one trial; 120 participants) or risk of falling (RR 1.11, 95% CI 0.80 to 1.54; two trials; 350 participants). Trials testing interventions to increase knowledge/educate about fall prevention alone did not significantly reduce the rate of falls (RaR 0.33, 95% CI 0.09 to 1.20; one trial; 45 participants) or risk of falling (RR 0.88, 95% CI 0.75 to 1.03; four trials; 2555 participants). No conclusions can be drawn from the 47 trials reporting fall-related fractures. Thirteen trials provided a comprehensive economic evaluation. Three of these indicated cost savings for their interventions during the trial period: home-based exercise in over 80-year-olds, home safety assessment and modification in those with a previous fall, and one multifactorial programme targeting eight specific risk factors. AUTHORS' CONCLUSIONS: Group and home-based exercise programmes, and home safety interventions reduce rate of falls and risk of falling. Multifactorial assessment and intervention programmes reduce rate of falls but not risk of falling; Tai Chi reduces risk of falling. Overall, vitamin D supplementation does not appear to reduce falls but may be effective in people who have lower vitamin D levels before treatment.",
+       "year": 2012,
+       "venue": "Cochrane Database of Systematic Reviews",
+       "doi": "10.1002/14651858.CD007146.pub3",
+       "citation_count": 4126,
+       "link_state": "linked",
+       "origin": "search",
+       "created_at": "2026-12-18T02:50:00.000Z",
+       "updated_at": "2026-12-18T02:50:00.000Z"
+      }
+     ],
+     "total": 3
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/401/library/status",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "sources": [
+      {
+       "kind": "paper",
+       "source_id": 4201,
+       "doc_id": 4201,
+       "stage": "metadata_only",
+       "status": "metadata_only",
+       "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+       "has_card": false,
+       "card_state": "none"
+      },
+      {
+       "kind": "paper",
+       "source_id": 4188,
+       "doc_id": 4188,
+       "stage": "metadata_only",
+       "status": "metadata_only",
+       "title": "Exercise for preventing falls in older people living in the community",
+       "has_card": false,
+       "card_state": "none"
+      },
+      {
+       "kind": "paper",
+       "source_id": 4187,
+       "doc_id": 4187,
+       "stage": "metadata_only",
+       "status": "metadata_only",
+       "title": "Interventions for preventing falls in older people living in the community",
+       "has_card": false,
+       "card_state": "none"
+      }
+     ],
+     "summary": {
+      "total": 3,
+      "ready": 0,
+      "pending": 0,
+      "metadata_only": 3,
+      "attention": 0,
+      "skipped": 0
+     }
+    }
+   }
+  }
+ ]
+}
