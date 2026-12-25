@@ -1,0 +1,217 @@
+{
+ "session": {
+  "sessionId": "claw-demo-correlation-heatmap",
+  "title": "员工态度调查：7 项指标的相关矩阵热图",
+  "messages": [
+   {
+    "id": "help-correlation-heatmap-u1",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "附件 attitude.csv 是 R 自带的员工态度调查数据：一行是一个部门，共 30 个部门；7 列是 7 个问题得到肯定回答的百分比。请先核对数据，再告诉我算相关系数要注意什么。我想做一张相关矩阵热图放进论文。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:00.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-a1a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Check 30x7, missing, ranges. Unit is department, not employee."
+     },
+     {
+      "type": "text",
+      "text": "先核对行数、缺失值和取值范围。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-correlation-heatmap-run1",
+      "name": "run_python",
+      "input": {
+       "file": "attitude.csv",
+       "steps": [
+        "read 30 rows × 7 columns",
+        "missing values",
+        "range, mean and SD"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:03.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-tr1",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-correlation-heatmap-run1",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:11.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-a1b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "数据是 30 行 7 列，没有缺失值，取值都在 0 到 100 之间。\n\n| 列名 | 含义 | 均值 | 标准差 | 最小～最大 |\n|---|---|---|---|---|\n| rating | 总体评价 | 64.6 | 12.2 | 40～85 |\n| complaints | 处理投诉 | 66.6 | 13.3 | 37～90 |\n| privileges | 不搞特权 | 53.1 | 12.2 | 30～83 |\n| learning | 学习机会 | 56.4 | 11.7 | 34～75 |\n| raises | 按绩加薪 | 64.6 | 10.4 | 43～88 |\n| critical | 批评过严 | 74.8 | 9.9 | 49～92 |\n| advance | 晋升 | 42.9 | 10.3 | 25～72 |\n\n有两点要先定下来：\n\n1. **样本量是 30 个部门，不是员工人数。** 结论只能说“投诉处理得好的部门，总体评价也高”，不能换成单个员工。\n2. **7 项指标两两配对，共 21 个相关系数。** 一次检验 21 个，P 值需要校正。\n\n数据都是连续的百分比，可以用 Pearson 相关。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:21.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-u2",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "请用 Pearson 相关画热图：只画下三角，格子里写系数，颜色范围固定在 −1 到 1，用 Holm 法校正 P 值，校正后小于 0.05 的标星号。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:00.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-a2a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "21 tests. Raw 13 below .05, Holm 9. Diverging palette centred at 0."
+     },
+     {
+      "type": "text",
+      "text": "计算 21 个相关系数和校正后的 P 值，再画图。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-correlation-heatmap-run2",
+      "name": "run_python",
+      "input": {
+       "file": "attitude.csv",
+       "steps": [
+        "Pearson r, 21 pairs",
+        "P values, Holm correction",
+        "lower-triangle heatmap, scale −1 to 1"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:03.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-tr2",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-correlation-heatmap-run2",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:11.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-a2b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "![7 项指标的相关矩阵热图，只画下三角，星号表示校正后显著](/api/v1/staging-assets/help-correlation-heatmap/fig1.png)\n\n红色是正相关，蓝色是负相关，越接近白色越弱。这份数据里没有负相关。\n\n- 最强的一格是处理投诉和总体评价，r = 0.83。\n- “批评过严”一行和一列颜色都很浅，它和其他 6 项的相关都没有达到显著。\n- 校正前有 13 格的 P 小于 0.05，Holm 校正后剩 9 格。不再显著的 4 格是：\n\n| 两项指标 | r | 原始 P | Holm 校正后 P |\n|---|---|---|---|\n| 学习机会 与 不搞特权 | 0.49 | 0.006 | 0.067 |\n| 按绩加薪 与 不搞特权 | 0.45 | 0.014 | 0.150 |\n| 不搞特权 与 总体评价 | 0.43 | 0.019 | 0.189 |\n| 批评过严 与 按绩加薪 | 0.38 | 0.040 | 0.361 |"
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:21.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-u3",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "请挑最强的一格和一个很弱的格子画散点图，看看系数靠不靠得住。再给我图注和能重跑的 R 代码。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:00.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-a3a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Scatter for complaints and critical vs rating. Spearman check: 0.83 and 0.05."
+     },
+     {
+      "type": "text",
+      "text": "画两张散点图，再用 Spearman 相关对照。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-correlation-heatmap-run3",
+      "name": "run_python",
+      "input": {
+       "file": "attitude.csv",
+       "steps": [
+        "scatter: complaints vs rating",
+        "scatter: critical vs rating",
+        "Spearman check",
+        "export R code"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:03.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-tr3",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-correlation-heatmap-run3",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:11.000Z"
+   },
+   {
+    "id": "help-correlation-heatmap-a3b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "![总体评价与处理投诉、批评过严的散点图](/api/v1/staging-assets/help-correlation-heatmap/fig2.png)\n\n左图的点沿直线分布，没有哪个部门单独拉高系数；改用 Spearman 相关也是 0.83。右图的点散成一片，Pearson 相关 0.16，Spearman 相关 0.05，没有看到弯曲的关系。\n\n图注可以写成：“图 1　7 项员工态度指标的 Pearson 相关矩阵（n = 30 个部门）。格内数字为相关系数，颜色表示方向和大小。* 表示经 Holm 法校正（21 次检验）后 P < 0.05。”\n\n```r\nd <- read.csv(\"attitude.csv\")\nR <- cor(d)\nid <- which(lower.tri(R), arr.ind = TRUE)\np <- apply(id, 1, function(k) cor.test(d[[k[1]]], d[[k[2]]])$p.value)\nholm <- p.adjust(p, \"holm\")\nc(sum(p < 0.05), sum(holm < 0.05))   # 13 和 9\ndata.frame(a = names(d)[id[, 1]], b = names(d)[id[, 2]],\n           r = round(R[id], 2), p = signif(p, 2), holm = signif(holm, 2))\nR[upper.tri(R, diag = TRUE)] <- NA\npar(mar = c(7, 7, 1, 1))\nimage(1:7, 1:7, t(R)[, 7:1], zlim = c(-1, 1), axes = FALSE, xlab = \"\", ylab = \"\",\n      col = hcl.colors(201, \"Blue-Red 3\"))\naxis(1, 1:7, names(d), las = 2); axis(2, 7:1, names(d), las = 1)\ntext(id[, 2], 8 - id[, 1], paste0(sprintf(\"%.2f\", R[id]), ifelse(holm < 0.05, \"*\", \"\")))\n```"
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:21.000Z"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/agent-sessions/claw-demo-correlation-heatmap/specs",
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  }
+ ]
+}

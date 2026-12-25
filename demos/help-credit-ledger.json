@@ -1,0 +1,410 @@
+{
+ "page": {
+  "path": "/settings/membership",
+  "title": "经费明细",
+  "shots": [
+   {
+    "anchor": "会员与经费页的“经费”：余额 5,300，“每月上限”一行写着本月已用 2,000 经费，标题右侧是“经费明细”",
+    "scroll": "用经费继续"
+   },
+   {
+    "anchor": "账单页的“经费明细”页签：每笔进出的名称、时间、金额和结余，12 月 21 日有两行扣费",
+    "click": "经费明细"
+   },
+   {
+    "anchor": "账单页的“充值”页签：两笔已支付的充值，各自到账的经费",
+    "click": "充值"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-pending-order",
+  "title": "待支付订单示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-23T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/invite/campaign",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "enabled": false
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/billing/plans",
+   "body": null,
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "enabled": true,
+     "min_recharge_cents": 2000,
+     "payment_methods": {
+      "alipay": true,
+      "wechat": true,
+      "wechat_modes": [
+       "native"
+      ]
+     },
+     "plans": [
+      {
+       "multiplier": 1,
+       "original_cents": 0,
+       "price_cents": 0,
+       "quarter_original_cents": 0,
+       "quarter_price_cents": 0,
+       "tier": "free",
+       "window_credits": 100,
+       "year_original_cents": 0,
+       "year_price_cents": 0
+      },
+      {
+       "multiplier": 20,
+       "original_cents": 0,
+       "price_cents": 5900,
+       "quarter_discount_bps": 0,
+       "quarter_original_cents": 17700,
+       "quarter_price_cents": 14900,
+       "quarter_pricing_mode": "fixed",
+       "tier": "pro",
+       "window_credits": 2000,
+       "year_discount_bps": 0,
+       "year_original_cents": 70800,
+       "year_price_cents": 55900,
+       "year_pricing_mode": "fixed"
+      },
+      {
+       "multiplier": 5,
+       "original_cents": 0,
+       "price_cents": 26900,
+       "quarter_discount_bps": 0,
+       "quarter_original_cents": 80700,
+       "quarter_price_cents": 69900,
+       "quarter_pricing_mode": "fixed",
+       "tier": "max",
+       "window_credits": 10000,
+       "year_discount_bps": 0,
+       "year_original_cents": 322800,
+       "year_price_cents": 239900,
+       "year_pricing_mode": "fixed"
+      }
+     ],
+     "popular_plan": "pro",
+     "recharge_rate": 100,
+     "test_payment": false,
+     "typical_question_credits": 50,
+     "window_days": 7
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/billing/overview",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "tier": "free",
+     "expires_at": null,
+     "token": {
+      "used": 0,
+      "ceiling": 0,
+      "percent": 0,
+      "unlimited": false,
+      "consumed_today": 0,
+      "window_days": 7,
+      "window_started_at": null,
+      "window_reset_at": null
+     },
+     "credit": {
+      "temp": 0,
+      "perm": 5300,
+      "total": 5300,
+      "credit_autopay": true,
+      "lots": [],
+      "payg_monthly_cap_credits": 3000,
+      "payg_month_spent_credits": 2000,
+      "payg_cap_reached": false
+     },
+     "auto_reset": false,
+     "reset_passes": 0,
+     "reset_pass_next_expiry": null,
+     "reset_pass_lots": [],
+     "ever_paid": true
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/billing/usage-calendar",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "unlimited": false,
+     "days": [
+      {
+       "date": "2026-12-03",
+       "pct": 40
+      },
+      {
+       "date": "2026-12-08",
+       "pct": 70
+      },
+      {
+       "date": "2026-12-09",
+       "pct": 25
+      },
+      {
+       "date": "2026-12-15",
+       "pct": 55
+      },
+      {
+       "date": "2026-12-18",
+       "pct": 90
+      },
+      {
+       "date": "2026-12-21",
+       "pct": 60
+      },
+      {
+       "date": "2026-12-22",
+       "pct": 80
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/billing/orders",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 2,
+       "order_no": "RC202612211519036",
+       "order_type": "recharge",
+       "plan_code": "",
+       "plan_name": "科研经费充值",
+       "billing_cycle": "once",
+       "amount": 50,
+       "final_amount": 50,
+       "credits_granted": 5000,
+       "status": "paid",
+       "payment_method": "wechat",
+       "created_at": "2026-12-21T15:19:03+08:00",
+       "payment_time": "2026-12-21T15:20:11+08:00"
+      },
+      {
+       "id": 1,
+       "order_no": "RC202611281015042",
+       "order_type": "recharge",
+       "plan_code": "",
+       "plan_name": "科研经费充值",
+       "billing_cycle": "once",
+       "amount": 20,
+       "final_amount": 20,
+       "credits_granted": 2000,
+       "status": "paid",
+       "payment_method": "alipay",
+       "created_at": "2026-11-28T10:15:04+08:00",
+       "payment_time": "2026-11-28T10:16:20+08:00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/billing/orders/pending",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/billing/transactions",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 8,
+       "type": "payg_daily",
+       "amount": -57.6,
+       "temp_after": 0,
+       "perm_after": 5300,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-24T09:12:50+08:00"
+      },
+      {
+       "id": 7,
+       "type": "payg_daily",
+       "amount": -1248.05,
+       "temp_after": 0,
+       "perm_after": 5357.6,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-21T15:36:27+08:00"
+      },
+      {
+       "id": 6,
+       "type": "recharge",
+       "amount": 5000,
+       "temp_after": 0,
+       "perm_after": 6605.65,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-21T15:20:11+08:00"
+      },
+      {
+       "id": 5,
+       "type": "payg_daily",
+       "amount": -95.2,
+       "temp_after": 0,
+       "perm_after": 1605.65,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-21T10:05:33+08:00"
+      },
+      {
+       "id": 4,
+       "type": "payg_daily",
+       "amount": -412.75,
+       "temp_after": 0,
+       "perm_after": 1700.85,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-12T20:41:15+08:00"
+      },
+      {
+       "id": 3,
+       "type": "gift",
+       "amount": 300,
+       "temp_after": 0,
+       "perm_after": 2113.6,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-08T11:30:42+08:00"
+      },
+      {
+       "id": 2,
+       "type": "payg_daily",
+       "amount": -186.4,
+       "temp_after": 0,
+       "perm_after": 1813.6,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-12-03T14:18:09+08:00"
+      },
+      {
+       "id": 1,
+       "type": "recharge",
+       "amount": 2000,
+       "temp_after": 0,
+       "perm_after": 2000,
+       "ref_type": "",
+       "ref_id": "",
+       "note": "",
+       "created_at": "2026-11-28T10:16:20+08:00"
+      }
+     ],
+     "total": 8
+    }
+   }
+  }
+ ]
+}
