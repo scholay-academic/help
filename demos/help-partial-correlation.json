@@ -1,0 +1,218 @@
+{
+ "session": {
+  "sessionId": "claw-demo-partial-correlation",
+  "title": "收入与预期寿命的偏相关",
+  "messages": [
+   {
+    "id": "help-partial-correlation-u1",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "附件 state_x77.csv 是 R 自带的美国 50 个州的数据。Income 是 1974 年人均收入（美元），Life.Exp 是 1969–71 年预期寿命（岁），HS.Grad 是 1970 年高中毕业率（%）。我算出收入和寿命的相关系数是 0.34，P = 0.016。能说收入高的州寿命长，是因为收入高吗？"
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:00.000Z"
+   },
+   {
+    "id": "help-partial-correlation-a1a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "r=0.340. HS.Grad correlates with both: 0.620 and 0.582. Possible shared variable."
+     },
+     {
+      "type": "text",
+      "text": "先复算这个相关系数，再看高中毕业率和两者的关系。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-partial-correlation-run1",
+      "name": "run_python",
+      "input": {
+       "file": "state_x77.csv",
+       "steps": [
+        "read 50 rows",
+        "Pearson r for 3 pairs",
+        "scatter coloured by HS.Grad"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:03.000Z"
+   },
+   {
+    "id": "help-partial-correlation-tr1",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-partial-correlation-run1",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:11.000Z"
+   },
+   {
+    "id": "help-partial-correlation-a1b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "0.34 没有算错，但还不能这样解释。高中毕业率和收入、寿命都相关，而且都比 0.34 强：\n\n| 两个变量 | 相关系数 r |\n|---|---|\n| 收入 与 寿命 | 0.340 |\n| 收入 与 高中毕业率 | 0.620 |\n| 寿命 与 高中毕业率 | 0.582 |\n\n![50 个州的收入与预期寿命散点图，颜色表示高中毕业率](/api/v1/staging-assets/help-partial-correlation/fig1.png)\n\n一个点是一个州。黄色的点（毕业率不到 50%）大多在左下方，收入和寿命都偏低。收入和寿命的相关，有可能是毕业率同时和两者相关带来的。偏相关可以检查这一点。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:00:21.000Z"
+   },
+   {
+    "id": "help-partial-correlation-u2",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "请算扣除高中毕业率以后，收入和寿命的偏相关，并说明它是怎么算的。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:00.000Z"
+   },
+   {
+    "id": "help-partial-correlation-a2a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Residual method and formula agree: -0.032, df 47, P 0.83, CI -0.31 to 0.25."
+     },
+     {
+      "type": "text",
+      "text": "用回归残差计算，再用公式核对一遍。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-partial-correlation-run2",
+      "name": "run_python",
+      "input": {
+       "file": "state_x77.csv",
+       "steps": [
+        "regress Income on HS.Grad",
+        "regress Life.Exp on HS.Grad",
+        "correlate residuals",
+        "check with formula"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:03.000Z"
+   },
+   {
+    "id": "help-partial-correlation-tr2",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-partial-correlation-run2",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:11.000Z"
+   },
+   {
+    "id": "help-partial-correlation-a2b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "分三步：\n\n1. 用毕业率预测收入，留下每个州没有被预测到的部分（残差）。\n2. 用毕业率预测寿命，同样留下残差。\n3. 计算两组残差的相关系数，这就是偏相关系数。\n\n![扣除高中毕业率之后，收入残差与寿命残差的散点图](/api/v1/staging-assets/help-partial-correlation/fig2.png)\n\n偏相关系数是 −0.03（95% CI −0.31～0.25，df = 47，P = 0.83）。原来的 0.34 几乎没有了：50 个州合起来看，扣除毕业率后，收入和寿命看不出直线关系。\n\n用三个相关系数代入公式，结果相同：\n\n(0.340 − 0.620 × 0.582) ÷ √[(1 − 0.620²) × (1 − 0.582²)] = −0.03"
+     }
+    ],
+    "timestamp": "2026-12-25T03:03:21.000Z"
+   },
+   {
+    "id": "help-partial-correlation-u3",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "反过来扣除收入，毕业率和寿命还相关吗？这个结果稳不稳？请给出结论的写法和 R 代码。"
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:00.000Z"
+   },
+   {
+    "id": "help-partial-correlation-a3a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "0.503 after removing income. Drop Alaska: 0.469 -> 0.139. Bands of HS.Grad: 0.59, 0.06, -0.58, so one number averages different slopes."
+     },
+     {
+      "type": "text",
+      "text": "计算反方向的偏相关，再检查阿拉斯加和不同毕业率的州。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-partial-correlation-run3",
+      "name": "run_python",
+      "input": {
+       "file": "state_x77.csv",
+       "steps": [
+        "partial r: HS.Grad and Life.Exp given Income",
+        "drop Alaska",
+        "r within HS.Grad bands",
+        "export R code"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:03.000Z"
+   },
+   {
+    "id": "help-partial-correlation-tr3",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-partial-correlation-run3",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:11.000Z"
+   },
+   {
+    "id": "help-partial-correlation-a3b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "毕业率和寿命仍然相关：扣除收入后，r 从 0.58 变为 0.50（P < 0.001）。\n\n| 检查 | 收入与寿命的 r | 扣除毕业率后 |\n|---|---|---|\n| 全部 50 个州 | 0.34 | −0.03 |\n| 去掉阿拉斯加 | 0.47 | 0.14（P = 0.35） |\n\n去掉收入最高、寿命偏低的阿拉斯加，偏相关仍然不显著。但是按毕业率分段看，方向并不一致：不到 50% 的 14 个州 r = 0.59，50%～60% 的 27 个州 r = 0.06，60% 及以上的 9 个州 r = −0.58。−0.03 是这些不同关系合在一起的结果，报告时要写明。\n\n结论可以写成：“各州人均收入与预期寿命呈正相关（r = 0.34，P = 0.016）；控制高中毕业率后，偏相关系数为 −0.03（95% CI −0.31～0.25，P = 0.83，n = 50）。按毕业率分段后，各段的相关方向不一致。”\n\n```r\ns <- read.csv(\"state_x77.csv\")\nrx <- resid(lm(Income ~ HS.Grad, s))\nry <- resid(lm(Life.Exp ~ HS.Grad, s))\nr <- cor(rx, ry); df <- nrow(s) - 3\nt <- r * sqrt(df / (1 - r^2))\nc(r = r, P = 2 * pt(-abs(t), df))\ntanh(atanh(r) + c(-1, 1) * 1.96 / sqrt(nrow(s) - 4))   # 95% CI\nband <- cut(s$HS.Grad, c(0, 50, 60, 100), right = FALSE)\nsapply(split(s, band), function(g) cor(g$Income, g$Life.Exp))\n```"
+     }
+    ],
+    "timestamp": "2026-12-25T03:06:21.000Z"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/agent-sessions/claw-demo-partial-correlation/specs",
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  }
+ ]
+}
