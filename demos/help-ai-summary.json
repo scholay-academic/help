@@ -1,0 +1,392 @@
+{
+ "page": {
+  "path": "/library/318?tab=papers",
+  "title": "生成 AI 概要",
+  "shots": [
+   {
+    "anchor": "项目的文献集：Fanelli 的论文排在最上面，行上有绿色的“已整理”徽章"
+   },
+   {
+    "anchor": "点开“已整理”徽章：菜单里有“查看整理结果”和“查看 PDF”",
+    "click": "已整理"
+   },
+   {
+    "anchor": "“整理结果”弹窗：还没有概要，绿色小卡里是“生成 AI 概要”按钮，下面是章节结构",
+    "click": "查看整理结果"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-ai-summary",
+  "title": "AI 概要示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-27T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 300,
+       "user_id": 9001,
+       "title": "默认文件夹",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": true,
+       "created_at": "2026-12-26T01:00:00.000Z",
+       "updated_at": "2026-12-26T01:00:00.000Z",
+       "paper_count": 0,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-26T01:00:00.000Z"
+      },
+      {
+       "id": 318,
+       "user_id": 9001,
+       "title": "科研诚信问卷研究综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-26T01:00:00.000Z",
+       "updated_at": "2026-12-26T01:00:00.000Z",
+       "paper_count": 2,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-26T01:00:00.000Z"
+      }
+     ],
+     "paper_total": 2,
+     "default_project_id": 300,
+     "unassigned_count": 0
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/318",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 318,
+     "user_id": 9001,
+     "title": "科研诚信问卷研究综述",
+     "icon": "",
+     "icon_color": "",
+     "pinned_at": null,
+     "is_default": false,
+     "created_at": "2026-12-26T01:00:00.000Z",
+     "updated_at": "2026-12-26T01:00:00.000Z",
+     "paper_count": 2,
+     "material_count": 0,
+     "has_manuscript": false,
+     "activity_at": "2026-12-26T01:00:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 4201,
+       "project_ids": [
+        318
+       ],
+       "source": "local",
+       "source_paper_id": "local-4201",
+       "title": "",
+       "link_state": "free",
+       "origin": "upload",
+       "pdf_mime": "application/pdf",
+       "og_title": "How Many Scientists Fabricate and Falsify Research? A Systematic Review and Meta-Analysis of Survey Data",
+       "og_authors": [
+        {
+         "name": "Daniele Fanelli"
+        }
+       ],
+       "og_year": 2009,
+       "og_venue": "PLoS ONE",
+       "og_doi": "10.1371/journal.pone.0005738",
+       "og_abstract": "The frequency with which scientists fabricate and falsify data, or commit other forms of scientific misconduct is a matter of controversy. Many surveys have asked scientists directly whether they have committed or know of a colleague who committed research misconduct, but their results appeared difficult to compare and synthesize. This is the first meta-analysis of these surveys.",
+       "pdf_original_filename": "journal.pone.0005738.pdf",
+       "pdf_size": 335145,
+       "pdf_uploaded_at": "2026-12-26T02:12:00.000Z",
+       "created_at": "2026-12-26T02:12:00.000Z",
+       "updated_at": "2026-12-26T02:12:00.000Z"
+      },
+      {
+       "id": 4198,
+       "project_ids": [
+        318
+       ],
+       "source": "local",
+       "source_paper_id": "local-4198",
+       "title": "",
+       "link_state": "free",
+       "origin": "upload",
+       "pdf_mime": "application/pdf",
+       "og_title": "Why Most Published Research Findings Are False",
+       "og_authors": [
+        {
+         "name": "John P. A. Ioannidis"
+        }
+       ],
+       "og_year": 2005,
+       "og_venue": "PLoS Medicine",
+       "og_doi": "10.1371/journal.pmed.0020124",
+       "og_abstract": "There is increasing concern that most current published research findings are false. The probability that a research claim is true may depend on study power and bias, the number of other studies on the same question, and, importantly, the ratio of true to no relationships among the relationships probed in each scientific field.",
+       "pdf_original_filename": "journal.pmed.0020124.pdf",
+       "pdf_size": 265000,
+       "pdf_uploaded_at": "2026-12-25T02:12:00.000Z",
+       "created_at": "2026-12-25T02:12:00.000Z",
+       "updated_at": "2026-12-25T02:12:00.000Z"
+      }
+     ],
+     "total": 2
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/318/library/status",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "sources": [
+      {
+       "kind": "paper",
+       "source_id": 4201,
+       "doc_id": 4201,
+       "stage": "ready",
+       "status": "ready",
+       "title": "How Many Scientists Fabricate and Falsify Research? A Systematic Review and Meta-Analysis of Survey Data",
+       "pagination": "pages",
+       "page_count": 11,
+       "reference_count": 61,
+       "has_card": false,
+       "card_state": "none",
+       "parsed_at": "2026-12-26T02:16:00.000Z"
+      },
+      {
+       "kind": "paper",
+       "source_id": 4198,
+       "doc_id": 4198,
+       "stage": "ready",
+       "status": "ready",
+       "title": "Why Most Published Research Findings Are False",
+       "pagination": "pages",
+       "page_count": 6,
+       "has_card": false,
+       "card_state": "none",
+       "parsed_at": "2026-12-25T02:16:00.000Z"
+      }
+     ],
+     "summary": {
+      "total": 2,
+      "ready": 2,
+      "pending": 0,
+      "metadata_only": 0,
+      "attention": 0,
+      "skipped": 0
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/318/library/card",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "kind": "paper",
+     "source_id": 4201,
+     "doc_id": 4201,
+     "stage": "ready",
+     "card_state": "none",
+     "notes": [],
+     "outline": [
+      {
+       "title": "Introduction",
+       "level": 1,
+       "page": 1,
+       "seq": 3
+      },
+      {
+       "title": "Methods",
+       "level": 1,
+       "page": 2,
+       "seq": 8
+      },
+      {
+       "title": "Searching",
+       "level": 2,
+       "page": 2,
+       "seq": 9
+      },
+      {
+       "title": "Selection",
+       "level": 2,
+       "page": 2,
+       "seq": 16
+      },
+      {
+       "title": "Validity assessment",
+       "level": 2,
+       "page": 3,
+       "seq": 3
+      },
+      {
+       "title": "Data abstraction",
+       "level": 2,
+       "page": 3,
+       "seq": 5
+      },
+      {
+       "title": "Quantitative data synthesis",
+       "level": 2,
+       "page": 3,
+       "seq": 8
+      },
+      {
+       "title": "Publication bias-Sensitivity analysis",
+       "level": 2,
+       "page": 3,
+       "seq": 15
+      },
+      {
+       "title": "Results",
+       "level": 1,
+       "page": 4,
+       "seq": 2
+      },
+      {
+       "title": "Flow of included studies",
+       "level": 2,
+       "page": 4,
+       "seq": 3
+      },
+      {
+       "title": "Study characteristics",
+       "level": 2,
+       "page": 4,
+       "seq": 6
+      },
+      {
+       "title": "Quantitative data analysis",
+       "level": 2,
+       "page": 4,
+       "seq": 8
+      },
+      {
+       "title": "Sensitivity analysis",
+       "level": 2,
+       "page": 8,
+       "seq": 3
+      },
+      {
+       "title": "Discussion",
+       "level": 1,
+       "page": 8,
+       "seq": 6
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

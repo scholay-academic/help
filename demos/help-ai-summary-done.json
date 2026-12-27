@@ -1,0 +1,602 @@
+{
+ "page": {
+  "path": "/library/318?tab=papers",
+  "title": "AI 概要与原文出处",
+  "shots": [
+   {
+    "anchor": "概要生成后点开“已整理”徽章：清单里的“AI 概要”一行变成已有",
+    "click": "已整理"
+   },
+   {
+    "anchor": "“整理结果”弹窗里的 AI 概要：一句话概括，下面分“主要结果”等几节，每条后面有页码",
+    "click": "查看整理结果"
+   },
+   {
+    "anchor": "点“第 6 页”，下面展开这一条依据的原文，先显示前一截",
+    "click": "第 6 页"
+   },
+   {
+    "anchor": "点“展开全文”后的整段原文，14.12% 和 95% CI 与概要一致",
+    "click": "展开全文"
+   },
+   {
+    "anchor": "继续往下：关键概念，以及按原文章节排列的“章节导读”，每节右边有页码",
+    "scroll": "questionable research practices (QRP)"
+   }
+  ]
+ },
+ "session": {
+  "sessionId": "claw-demo-ai-summary",
+  "title": "AI 概要示例",
+  "messages": [
+   {
+    "type": "user",
+    "uuid": "u1",
+    "timestamp": "2026-12-27T01:00:00.000Z",
+    "content": [
+     {
+      "type": "text",
+      "text": "示例"
+     }
+    ]
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/profile",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 9001,
+     "username": "林屿",
+     "nickname": "林屿",
+     "email": "demo@example.invalid",
+     "role": "user",
+     "permissions": [],
+     "avatar_url": null,
+     "bio": "",
+     "status": 1,
+     "email_verified": true,
+     "phone_verified": false,
+     "has_password": true,
+     "created_at": "2026-03-02T02:15:00.000Z",
+     "updated_at": "2026-12-22T01:00:00.000Z",
+     "last_login_at": "2026-12-21T12:05:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 300,
+       "user_id": 9001,
+       "title": "默认文件夹",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": true,
+       "created_at": "2026-12-26T01:00:00.000Z",
+       "updated_at": "2026-12-26T01:00:00.000Z",
+       "paper_count": 0,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-26T01:00:00.000Z"
+      },
+      {
+       "id": 318,
+       "user_id": 9001,
+       "title": "科研诚信问卷研究综述",
+       "icon": "",
+       "icon_color": "",
+       "pinned_at": null,
+       "is_default": false,
+       "created_at": "2026-12-26T01:00:00.000Z",
+       "updated_at": "2026-12-26T01:00:00.000Z",
+       "paper_count": 2,
+       "material_count": 0,
+       "has_manuscript": false,
+       "activity_at": "2026-12-26T01:00:00.000Z"
+      }
+     ],
+     "paper_total": 2,
+     "default_project_id": 300,
+     "unassigned_count": 0
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/318",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "id": 318,
+     "user_id": 9001,
+     "title": "科研诚信问卷研究综述",
+     "icon": "",
+     "icon_color": "",
+     "pinned_at": null,
+     "is_default": false,
+     "created_at": "2026-12-26T01:00:00.000Z",
+     "updated_at": "2026-12-26T01:00:00.000Z",
+     "paper_count": 2,
+     "material_count": 0,
+     "has_manuscript": false,
+     "activity_at": "2026-12-26T01:00:00.000Z"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/library",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": [
+      {
+       "id": 4201,
+       "project_ids": [
+        318
+       ],
+       "source": "local",
+       "source_paper_id": "local-4201",
+       "title": "",
+       "link_state": "free",
+       "origin": "upload",
+       "pdf_mime": "application/pdf",
+       "og_title": "How Many Scientists Fabricate and Falsify Research? A Systematic Review and Meta-Analysis of Survey Data",
+       "og_authors": [
+        {
+         "name": "Daniele Fanelli"
+        }
+       ],
+       "og_year": 2009,
+       "og_venue": "PLoS ONE",
+       "og_doi": "10.1371/journal.pone.0005738",
+       "og_abstract": "The frequency with which scientists fabricate and falsify data, or commit other forms of scientific misconduct is a matter of controversy. Many surveys have asked scientists directly whether they have committed or know of a colleague who committed research misconduct, but their results appeared difficult to compare and synthesize. This is the first meta-analysis of these surveys.",
+       "pdf_original_filename": "journal.pone.0005738.pdf",
+       "pdf_size": 335145,
+       "pdf_uploaded_at": "2026-12-26T02:12:00.000Z",
+       "created_at": "2026-12-26T02:12:00.000Z",
+       "updated_at": "2026-12-26T02:12:00.000Z"
+      },
+      {
+       "id": 4198,
+       "project_ids": [
+        318
+       ],
+       "source": "local",
+       "source_paper_id": "local-4198",
+       "title": "",
+       "link_state": "free",
+       "origin": "upload",
+       "pdf_mime": "application/pdf",
+       "og_title": "Why Most Published Research Findings Are False",
+       "og_authors": [
+        {
+         "name": "John P. A. Ioannidis"
+        }
+       ],
+       "og_year": 2005,
+       "og_venue": "PLoS Medicine",
+       "og_doi": "10.1371/journal.pmed.0020124",
+       "og_abstract": "There is increasing concern that most current published research findings are false. The probability that a research claim is true may depend on study power and bias, the number of other studies on the same question, and, importantly, the ratio of true to no relationships among the relationships probed in each scientific field.",
+       "pdf_original_filename": "journal.pmed.0020124.pdf",
+       "pdf_size": 265000,
+       "pdf_uploaded_at": "2026-12-25T02:12:00.000Z",
+       "created_at": "2026-12-25T02:12:00.000Z",
+       "updated_at": "2026-12-25T02:12:00.000Z"
+      }
+     ],
+     "total": 2
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/318/library/status",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "sources": [
+      {
+       "kind": "paper",
+       "source_id": 4201,
+       "doc_id": 4201,
+       "stage": "ready",
+       "status": "ready",
+       "title": "How Many Scientists Fabricate and Falsify Research? A Systematic Review and Meta-Analysis of Survey Data",
+       "pagination": "pages",
+       "page_count": 11,
+       "reference_count": 61,
+       "has_card": true,
+       "card_state": "ready",
+       "parsed_at": "2026-12-26T02:16:00.000Z",
+       "card_summary": "汇总 21 项调查(18 项进入 Meta 分析):约 1.97% 的科学家承认至少一次编造、篡改或修改数据,14.12% 的人知道有同事这样做。"
+      },
+      {
+       "kind": "paper",
+       "source_id": 4198,
+       "doc_id": 4198,
+       "stage": "ready",
+       "status": "ready",
+       "title": "Why Most Published Research Findings Are False",
+       "pagination": "pages",
+       "page_count": 6,
+       "has_card": false,
+       "card_state": "none",
+       "parsed_at": "2026-12-25T02:16:00.000Z"
+      }
+     ],
+     "summary": {
+      "total": 2,
+      "ready": 2,
+      "pending": 0,
+      "metadata_only": 0,
+      "attention": 0,
+      "skipped": 0
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/projects/318/library/card",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "kind": "paper",
+     "source_id": 4201,
+     "doc_id": 4201,
+     "stage": "ready",
+     "card_state": "ready",
+     "notes": [],
+     "outline": [
+      {
+       "title": "Introduction",
+       "level": 1,
+       "page": 1,
+       "seq": 3
+      },
+      {
+       "title": "Methods",
+       "level": 1,
+       "page": 2,
+       "seq": 8
+      },
+      {
+       "title": "Searching",
+       "level": 2,
+       "page": 2,
+       "seq": 9
+      },
+      {
+       "title": "Selection",
+       "level": 2,
+       "page": 2,
+       "seq": 16
+      },
+      {
+       "title": "Validity assessment",
+       "level": 2,
+       "page": 3,
+       "seq": 3
+      },
+      {
+       "title": "Data abstraction",
+       "level": 2,
+       "page": 3,
+       "seq": 5
+      },
+      {
+       "title": "Quantitative data synthesis",
+       "level": 2,
+       "page": 3,
+       "seq": 8
+      },
+      {
+       "title": "Publication bias-Sensitivity analysis",
+       "level": 2,
+       "page": 3,
+       "seq": 15
+      },
+      {
+       "title": "Results",
+       "level": 1,
+       "page": 4,
+       "seq": 2
+      },
+      {
+       "title": "Flow of included studies",
+       "level": 2,
+       "page": 4,
+       "seq": 3
+      },
+      {
+       "title": "Study characteristics",
+       "level": 2,
+       "page": 4,
+       "seq": 6
+      },
+      {
+       "title": "Quantitative data analysis",
+       "level": 2,
+       "page": 4,
+       "seq": 8
+      },
+      {
+       "title": "Sensitivity analysis",
+       "level": 2,
+       "page": 8,
+       "seq": 3
+      },
+      {
+       "title": "Discussion",
+       "level": 1,
+       "page": 8,
+       "seq": 6
+      }
+     ],
+     "card": {
+      "v": 3,
+      "mode": "full",
+      "doc_type": "review",
+      "summary": "汇总 21 项调查(18 项进入 Meta 分析):约 1.97% 的科学家承认至少一次编造、篡改或修改数据,14.12% 的人知道有同事这样做。",
+      "aspects": [
+       {
+        "name": "主要结果",
+        "items": [
+         {
+          "text": "自己承认做过:7 项调查合并后为 1.97%(95%CI 0.86–4.45);只算题目里写明“编造”或“篡改”的 4 项,为 1.06%",
+          "handles": [
+           "S4201.p4.9"
+          ]
+         },
+         {
+          "text": "知道同事做过:12 项调查合并后为 14.12%(95%CI 9.91–19.72)",
+          "handles": [
+           "S4201.p6.6"
+          ]
+         },
+         {
+          "text": "其他可疑研究行为:自己承认的比例最高为 33.7%",
+          "handles": [
+           "S4201.p6.2"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "范围与检索方法",
+        "items": [
+         {
+          "text": "文献筛选:检索得到 3276 条,初选 69 项,21 项进入系统综述,18 项进入 Meta 分析",
+          "handles": [
+           "S4201.p4.4",
+           "S4201.p4.5"
+          ]
+         },
+         {
+          "text": "纳入条件:结果按频数或百分比报告,并且有“从未”一类的选项",
+          "handles": [
+           "S4201.p2.17"
+          ]
+         },
+         {
+          "text": "研究范围:只看会歪曲科学知识的行为,不含剽窃和其他职业不端",
+          "handles": [
+           "S4201.p3.2"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "局限",
+        "items": [
+         {
+          "text": "指标粗略:统计的是至少有过一次的人占多少,看不出每人做过几次",
+          "handles": [
+           "S4201.p9.2"
+          ]
+         },
+         {
+          "text": "同事行为的比例可能偏高:同一件事可能被多人报告",
+          "handles": [
+           "S4201.p9.9"
+          ]
+         }
+        ]
+       }
+      ],
+      "concepts": [
+       {
+        "name": "questionable research practices (QRP)",
+        "note": "介于造假、偏倚和粗心之间的行为,例如只发表符合预期的结果",
+        "handles": [
+         "S4201.p1.6"
+        ]
+       }
+      ],
+      "sections": [
+       {
+        "title": "Selection",
+        "page": 2,
+        "seq": 16,
+        "level": 2,
+        "points": [
+         {
+          "text": "只收询问研究者自己做过或见过同事做过的定量调查",
+          "handles": [
+           "S4201.p2.16"
+          ]
+         }
+        ]
+       },
+       {
+        "title": "Flow of included studies",
+        "page": 4,
+        "seq": 3,
+        "level": 2,
+        "points": [
+         {
+          "text": "21 项调查进入系统综述,其中 18 项进入 Meta 分析",
+          "handles": [
+           "S4201.p4.5"
+          ]
+         }
+        ]
+       },
+       {
+        "title": "Sensitivity analysis",
+        "page": 8,
+        "seq": 3,
+        "level": 2,
+        "points": [
+         {
+          "text": "逐项剔除后,自己承认的合并比例在 1.65% 到 2.93% 之间",
+          "handles": [
+           "S4201.p8.4"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "evidence": {
+      "S4201.p2.16": {
+       "page": 2,
+       "section": "Selection",
+       "kind": "body",
+       "text": "Only quantitative survey data assessing how many researchers have committed or observed colleagues committing scientific misconduct in the past were included in this review. Surveys asking only opinions or perceptions about the frequency of misconduct were not included."
+      },
+      "S4201.p2.17": {
+       "page": 2,
+       "section": "Selection",
+       "kind": "body",
+       "text": "To allow direct quantitative comparison across data sets, studies were included only if they presented data in frequency or percentage categories, one of which was a “never” or “none” or “nobody” category - indicating that the respondent had never committed or observed the behaviour in question."
+      },
+      "S4201.p3.2": {
+       "page": 3,
+       "section": "Selection",
+       "kind": "body",
+       "text": "This review focused on all and only behaviours that can falsify or bias scientific knowledge through the unjustified alteration of data, results or their interpretation (e.g. any form of fabrication and falsification, intentional non-publication of results, biased methodology, misleading reporting, etc…). Plagiarism and professional misconduct (e.g. withholding information from colleagues, guest authorship, exploitation of subordinates etc…) were excluded from this review."
+      },
+      "S4201.p4.4": {
+       "page": 4,
+       "section": "Flow of included studies",
+       "kind": "body",
+       "text": "Electronic search produced an initial list of 3276 references. Examination of titles and abstracts, and further examination of the references lists in the retrieved papers and in other sources led to a preliminary list of 69 potentially relevant studies."
+      },
+      "S4201.p4.5": {
+       "page": 4,
+       "section": "Flow of included studies",
+       "kind": "body",
+       "text": "Therefore, 21 studies were included in the review. Three of these did not match the quality requirements to be included in the meta-analysis. Data from these three studies was only used to estimate crude unweighted means for QRP and more generic questions, and not for analyzing the main outcome of interest (data fabrication, falsification, modification). Therefore, the meta-analysis was conducted on 18 studies (Figure 1)."
+      },
+      "S4201.p4.9": {
+       "page": 4,
+       "end_page": 6,
+       "section": "Quantitative data analysis",
+       "kind": "body",
+       "text": "Scientists admitting misconduct. When explicitly asked if they ever fabricated or falsified research data, or if they altered or modified results to improve the outcome (see Table S2, questions 1, 4, 6, 8, 10, 17, 26), between 0.3% and 4.9% of scientists replied affirmatively (N = 7, crude unweighted mean: 2.59%, 95%CI = 1.06–4.13). Meta-analysis yielded a pooled weighted estimate of 1.97% (95%CI: 0.86–4.45), with significant heterogeneity (Cochran’s Q = 61.7777, df = 6, P<0.0001) (Figure 2). If only questions explicitly using the words “fabrication” or “falsification” were included (Table S2, questions 3, 6, 10, 26), the pooled weighted estimate was 1.06% (N = 4, 95%CI: 0.31–3.51)"
+      },
+      "S4201.p6.2": {
+       "page": 6,
+       "section": "Quantitative data analysis",
+       "kind": "body",
+       "text": "Other questionable practices were admitted by up to 33.7% of respondents (Table S2) (Figure 3, N = 20 (six studies), crude unweighted mean: 9.54%, 95%CI = 5.15–13.94)."
+      },
+      "S4201.p6.6": {
+       "page": 6,
+       "section": "Quantitative data analysis",
+       "kind": "body",
+       "text": "Scientists observing misconduct. When asked if they had personal knowledge of a colleague who fabricated or falsified research data, or who altered or modified research data (Table S3, questions, 1, 6, 7, 10, 20, 21, 29, 32, 34, 37, 45, 54) between 5.2% and 33.3% of respondents replied affirmatively (N = 12, crude unweighted mean: 16.66%, 95%CI = 9.91–23.40). Meta-analysis yielded a pooled weighted estimate of 14.12% (95% CI: 9.91–19.72) (Figure 4). If only questions explicitly using the words “fabrication” or “falsification” were included (Table S3, questions 1, 6, 7, 10, 17, 21, 29, 32, 37, 45, 54), the pooled weighted estimate was 12.34% (N = 11, 95%CI: 8.43–17.71)"
+      },
+      "S4201.p8.4": {
+       "page": 8,
+       "section": "Sensitivity analysis",
+       "kind": "body",
+       "text": "Self-report admission rates varied between 1.65% -following the removal of Kalichman and Friedman (1992) [35]- and 2.93% -following the removal of Martinson et al. (2005) [19] (Figure 5)."
+      },
+      "S4201.p9.2": {
+       "page": 9,
+       "section": "Discussion",
+       "kind": "body",
+       "text": "In particular, the percentage of respondents that recall at least one incident of misconduct is a very rough measure of the frequency of misconduct, because some of the respondents might have committed several frauds, but others might have “sinned” only once."
+      },
+      "S4201.p9.9": {
+       "page": 9,
+       "section": "Discussion",
+       "kind": "body",
+       "text": "Surveys on colleagues’ behaviour might tend to inflate estimates of misconduct also because the same incident might be reported by many respondents."
+      },
+      "S4201.p1.6": {
+       "page": 1,
+       "section": "Introduction",
+       "kind": "body",
+       "text": "Depending on factors specific to each case, these misbehaviours lie somewhere on a continuum between scientific fraud, bias, and simple carelessness, so their direct inclusion in the “falsification” category is debatable, although their negative impact on research can be dramatic [11,14,16]. Henceforth, these misbehaviours will be indicated as “questionable research practices” (QRP, but for a technical definition of the term see [11])."
+      }
+     }
+    }
+   }
+  }
+ ]
+}
