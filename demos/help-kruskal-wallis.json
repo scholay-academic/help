@@ -1,0 +1,216 @@
+{
+ "session": {
+  "sessionId": "claw-demo-kruskal-wallis",
+  "title": "库欣综合征：三种类型的比较",
+  "messages": [
+   {
+    "id": "help-kruskal-wallis-u1",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "附件 cushings.csv 是 21 名库欣综合征患者的数据。Tetrahydrocortisone 是尿中四氢皮质酮的排出量（mg/24 h）；Type 是类型：a 腺瘤，b 双侧增生，c 癌。我想比较三种类型的排出量，能直接用方差分析吗？"
+     }
+    ],
+    "timestamp": "2026-12-27T02:00:00.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-a1a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "n = 6, 10, 5. One value 53.8. Compare ANOVA with and without the extreme value changed."
+     },
+     {
+      "type": "text",
+      "text": "先看每组的分布，再试方差分析。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-kruskal-wallis-run1",
+      "name": "run_python",
+      "input": {
+       "file": "cushings.csv",
+       "steps": [
+        "n, median, mean, SD by type",
+        "one-way ANOVA",
+        "replace 53.8 with 20 and repeat"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-27T02:00:03.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-tr1",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-kruskal-wallis-run1",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-27T02:00:11.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-a1b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "| 类型 | 人数 | 中位数 | 最小～最大 | 平均数 | 标准差 |\n|---|---|---|---|---|---|\n| a 腺瘤 | 6 | 3.05 | 1.9～4.1 | 2.97 | 0.92 |\n| b 双侧增生 | 10 | 7.75 | 3.8～15.4 | 8.18 | 3.79 |\n| c 癌 | 5 | 10.20 | 9.2～53.8 | 19.72 | 19.24 |\n\n![三种类型患者的四氢皮质酮排出量，标出中位数和平均数](/api/v1/staging-assets/help-kruskal-wallis/fig1.png)\n\n不建议直接用。癌组有一名患者是 53.8，把平均数拉到 19.72，是中位数的近两倍；三组的标准差从 0.92 到 19.24，相差约 20 倍。\n\n试着把 53.8 换成 20，它仍是全部数据里最大的：\n\n| 检验 | 原数据 | 53.8 换成 20 |\n|---|---|---|\n| 方差分析 | P = 0.027 | P = 0.0007 |\n| Kruskal-Wallis 检验 | P = 0.0009 | P = 0.0009 |\n\n方差分析的结果随这一个数变化，Kruskal-Wallis 检验只看名次，结果不变。"
+     }
+    ],
+    "timestamp": "2026-12-27T02:00:21.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-u2",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Kruskal-Wallis 检验是怎样算出来的？请把名次画出来，一步步写给我看。"
+     }
+    ],
+    "timestamp": "2026-12-27T02:03:00.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-a2a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Pooled ranks, two ties. H uncorrected 14.01, corrected 14.03."
+     },
+     {
+      "type": "text",
+      "text": "把 21 个数一起排名次，再算每组的名次之和。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-kruskal-wallis-run2",
+      "name": "run_python",
+      "input": {
+       "file": "cushings.csv",
+       "steps": [
+        "pooled ranks, ties averaged",
+        "rank sums and mean ranks",
+        "H with tie correction"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-27T02:03:03.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-tr2",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-kruskal-wallis-run2",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-27T02:03:11.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-a2b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "把 21 个数放在一起，从小到大排成第 1 到第 21 名，相同的取平均名次。\n\n![21 名患者的名次和每种类型的平均名次](/api/v1/staging-assets/help-kruskal-wallis/fig2.png)\n\n| 类型 | 人数 | 名次之和 | 平均名次 |\n|---|---|---|---|\n| a 腺瘤 | 6 | 23.5 | 3.92 |\n| b 双侧增生 | 10 | 118.5 | 11.85 |\n| c 癌 | 5 | 89 | 17.80 |\n\n三组没有差别时，平均名次都应接近 (21 + 1) ÷ 2 = 11。\n\n1. H = 12 ÷ (21 × 22) × (23.5² ÷ 6 + 118.5² ÷ 10 + 89² ÷ 5) − 3 × 22 = 14.01\n2. 有两对并列（1.9 和 3.8），校正系数 1 − 12 ÷ (21³ − 21) = 0.9987，校正后 H = 14.03\n3. 自由度 3 − 1 = 2，查卡方分布得 P = 0.0009\n\n效应量 ε² = H ÷ (n − 1) = 14.03 ÷ 20 = 0.70。"
+     }
+    ],
+    "timestamp": "2026-12-27T02:03:21.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-u3",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "P 值很小，是不是说明三种类型两两都不同？请做两两比较，写出结论，并给我能重跑的 R 代码。"
+     }
+    ],
+    "timestamp": "2026-12-27T02:06:00.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-a3a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Dunn test on pooled ranks, Holm. b vs c .080."
+     },
+     {
+      "type": "text",
+      "text": "用 Dunn 检验做两两比较，P 值用 Holm 法校正。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-kruskal-wallis-run3",
+      "name": "run_python",
+      "input": {
+       "file": "cushings.csv",
+       "steps": [
+        "Dunn test, 3 pairs",
+        "Holm correction",
+        "export R code"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-27T02:06:03.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-tr3",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-kruskal-wallis-run3",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-27T02:06:11.000Z"
+   },
+   {
+    "id": "help-kruskal-wallis-a3b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "不能这样说。总检验只说明至少有一组和别的组不同，要看两两比较：\n\n| 比较 | 平均名次之差 | z | Holm 校正后 P |\n|---|---|---|---|\n| b 双侧增生 与 a 腺瘤 | 7.93 | 2.48 | 0.026 |\n| c 癌 与 a 腺瘤 | 13.88 | 3.70 | 0.0007 |\n| c 癌 与 b 双侧增生 | 5.95 | 1.75 | 0.080 |\n\n双侧增生和癌的排出量都高于腺瘤；癌与双侧增生之间证据不足，癌组只有 5 人，不能说两者相同。\n\n**结论可以写成**：三种类型的四氢皮质酮排出量不同（Kruskal-Wallis 检验，H = 14.03，df = 2，P < 0.001，ε² = 0.70）。Dunn 检验经 Holm 法校正后，双侧增生（P = 0.026）和癌（P < 0.001）高于腺瘤，癌与双侧增生的差别未达到显著（P = 0.080）。\n\n```r\nd <- read.csv(\"cushings.csv\")\ny <- d$Tetrahydrocortisone; g <- factor(d$Type)\nkruskal.test(y, g)\nr <- rank(y); n <- length(y); m <- tapply(r, g, mean); size <- table(g)\ntie <- table(r); v <- n * (n + 1) / 12 * (1 - sum(tie^3 - tie) / (n^3 - n))\nk <- combn(levels(g), 2)\nz <- (m[k[2, ]] - m[k[1, ]]) / sqrt(v * (1 / size[k[1, ]] + 1 / size[k[2, ]]))\np <- 2 * pnorm(-abs(z))\ndata.frame(pair = paste(k[1, ], k[2, ]), z = round(as.numeric(z), 2),\n           holm = signif(p.adjust(as.numeric(p), \"holm\"), 2))\n```"
+     }
+    ],
+    "timestamp": "2026-12-27T02:06:21.000Z"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/agent-sessions/claw-demo-kruskal-wallis/specs",
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  }
+ ]
+}
