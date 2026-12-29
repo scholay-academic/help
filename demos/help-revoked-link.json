@@ -1,0 +1,74 @@
+{
+ "page": {
+  "path": "/s/k7QmV2xRtB",
+  "title": "打开已撤销的分享",
+  "shots": [
+   {
+    "anchor": "在没有登录的浏览器里打开被撤销的链接：页面写着“分享已被撤销”，下面是“返回首页”"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/config/system",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "apple_enabled": false,
+     "microsoft_enabled": false,
+     "orcid_enabled": false,
+     "wechat_enabled": true,
+     "require_email_verification": true,
+     "enable_turnstile": false
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/invite/campaign",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "enabled": false
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/visit-pass",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": null
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/public/journals/byNames",
+   "status": 200,
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "results": {}
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/public/share/k7QmV2xRtB",
+   "status": 404,
+   "json": {
+    "code": 404,
+    "message": "分享已被撤销",
+    "data": null
+   }
+  }
+ ]
+}
