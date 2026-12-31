@@ -1,0 +1,227 @@
+{
+ "session": {
+  "sessionId": "claw-demo-spearman",
+  "title": "28 种动物：体重和脑重相关吗",
+  "messages": [
+   {
+    "id": "help-spearman-u1",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "附件 animals.csv 是 R 的 MASS 包里的 Animals 数据：第一列是动物名，一行一种，共 28 种；body 是体重（千克），brain 是脑重（克）。体重越大的动物，脑也越重吗？请算相关系数，再画散点图。"
+     }
+    ],
+    "timestamp": "2026-12-31T00:10:00.000Z"
+   },
+   {
+    "id": "help-spearman-a1a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Pearson -0.005. Three dinosaurs (Dipliodocus, Triceratops, Brachiosaurus) far right."
+     },
+     {
+      "type": "text",
+      "text": "先画散点图，再算 Pearson 相关。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-spearman-run1",
+      "name": "run_python",
+      "input": {
+       "file": "animals.csv",
+       "steps": [
+        "check missing values",
+        "scatter plot",
+        "Pearson correlation"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-31T00:10:03.000Z"
+   },
+   {
+    "id": "help-spearman-tr1",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-spearman-run1",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-31T00:10:11.000Z"
+   },
+   {
+    "id": "help-spearman-a1b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "28 种动物，没有缺失值。Pearson 相关系数 r = −0.005，P = 0.98。只看这个数，会以为体重和脑重没有关系。\n\n![28 种动物的体重和脑重](/api/v1/staging-assets/help-spearman/fig1.png)\n\n散点图说明了原因：\n\n- 腕龙重 87 吨，脑只有 154.5 克；三角龙和梁龙也是体重大、脑很轻。三个点把直线拉平了。\n- 其余大多数动物挤在左下角，几乎分不开。体重从 0.023 千克（小鼠）到 87000 千克，差了几百万倍。\n\nPearson 相关衡量的是**直线关系**，离得很远的几个点能左右结果。这份数据不适合直接用它。可以改用 Spearman 相关：它只看名次，不看差多少。"
+     }
+    ],
+    "timestamp": "2026-12-31T00:10:21.000Z"
+   },
+   {
+    "id": "help-spearman-u2",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "请算 Spearman 相关，并把计算过程写给我看。"
+     }
+    ],
+    "timestamp": "2026-12-31T00:13:00.000Z"
+   },
+   {
+    "id": "help-spearman-a2a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "Ranks; ties at brain=115 (Goat, Potar monkey) -> 12.5. sum d2=1036.5; rho .7163."
+     },
+     {
+      "type": "text",
+      "text": "把两列各自换成名次，再算名次之间的相关。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-spearman-run2",
+      "name": "run_python",
+      "input": {
+       "file": "animals.csv",
+       "steps": [
+        "rank both columns",
+        "differences between ranks",
+        "Spearman rho and P value"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-31T00:13:03.000Z"
+   },
+   {
+    "id": "help-spearman-tr2",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-spearman-run2",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-31T00:13:11.000Z"
+   },
+   {
+    "id": "help-spearman-a2b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "先把 28 种动物按体重从轻到重排名，再按脑重排一次。数值相同的取平均名次：山羊和 Potar monkey 的脑重都是 115 克，名次都记 12.5。\n\n| 动物 | 体重名次 | 脑重名次 | 名次差 d | d² |\n|---|---|---|---|---|\n| 小鼠 | 1 | 1 | 0 | 0 |\n| 人 | 16 | 26 | −10 | 100 |\n| 非洲象 | 25 | 28 | −3 | 9 |\n| 三角龙 | 26 | 11 | 15 | 225 |\n| 梁龙 | 27 | 9 | 18 | 324 |\n| 腕龙 | 28 | 15 | 13 | 169 |\n\n28 种的 d² 加起来是 1036.5，三种恐龙就占了 718。\n\nρ = 1 − 6 × 1036.5 ÷ (28 × (28² − 1)) = 1 − 6219 ÷ 21924 = **0.716**，P < 0.001。\n\n![体重名次和脑重名次](/api/v1/staging-assets/help-spearman/fig2.png)\n\n换成名次以后，腕龙只是“第 28 名”，不再比第 27 名远出一大截。大体上，体重名次越靠后，脑重名次也越靠后。\n\nSpearman 相关就是**名次的 Pearson 相关**，衡量一个变量增大时，另一个是不是总跟着增大（或减小），不要求沿着直线。"
+     }
+    ],
+    "timestamp": "2026-12-31T00:13:21.000Z"
+   },
+   {
+    "id": "help-spearman-u3",
+    "type": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "能不能取对数，或者干脆删掉恐龙？请对照几种做法，写出结论，再给我能重跑的 R 代码。"
+     }
+    ],
+    "timestamp": "2026-12-31T00:16:00.000Z"
+   },
+   {
+    "id": "help-spearman-a3a",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "log Pearson .779; without dinosaurs .932/.933; log leaves ranks unchanged."
+     },
+     {
+      "type": "text",
+      "text": "用全部 28 种和去掉恐龙后的 25 种各算一遍。"
+     },
+     {
+      "type": "tool_use",
+      "id": "help-spearman-run3",
+      "name": "run_python",
+      "input": {
+       "file": "animals.csv",
+       "steps": [
+        "Pearson on log10 values",
+        "without three dinosaurs",
+        "export R code"
+       ]
+      }
+     }
+    ],
+    "timestamp": "2026-12-31T00:16:03.000Z"
+   },
+   {
+    "id": "help-spearman-tr3",
+    "type": "tool_result",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "help-spearman-run3",
+      "is_error": false,
+      "content": {
+       "ok": true
+      }
+     }
+    ],
+    "timestamp": "2026-12-31T00:16:11.000Z"
+   },
+   {
+    "id": "help-spearman-a3b",
+    "type": "assistant",
+    "content": [
+     {
+      "type": "text",
+      "text": "| 做法 | 全部 28 种 | 去掉 3 种恐龙 |\n|---|---|---|\n| Pearson，原始数值 | −0.005 | 0.932 |\n| Pearson，两列取对数 | 0.779 | 0.960 |\n| Spearman | 0.716 | 0.933 |\n\n- 取对数不改变名次，所以 Spearman 取不取对数都是 0.716。\n- Spearman 受恐龙的影响比 Pearson 小，但仍然受影响：去掉以后从 0.716 升到 0.933。\n- 不能因为系数更好看就删数据。要删，得有数据以外的理由，例如研究对象只限哺乳动物，并把两种结果都报告出来。\n\n**结论可以写成**：28 种动物的体重与脑重呈正的单调关系（Spearman ρ = 0.716，P < 0.001）。三种恐龙体重大而脑轻，去掉后 ρ = 0.933（n = 25）。\n\n```r\nd <- read.csv(\"animals.csv\", row.names = 1)\ncor.test(d$body, d$brain)                                       # Pearson\ncor.test(d$body, d$brain, method = \"spearman\", exact = FALSE)   # Spearman\ncor(rank(d$body), rank(d$brain))            # 名次的 Pearson 相关，与上一行相同\nsum((rank(d$body) - rank(d$brain))^2)       # 名次差的平方和\ncor(log10(d$body), log10(d$brain))          # 取对数后的 Pearson\nk <- !rownames(d) %in% c(\"Dipliodocus\", \"Triceratops\", \"Brachiosaurus\")\ncor(d$body[k], d$brain[k])                  # 去掉三种恐龙\ncor(d$body[k], d$brain[k], method = \"spearman\")\n```"
+     }
+    ],
+    "timestamp": "2026-12-31T00:16:21.000Z"
+   }
+  ]
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/user/agent-sessions/claw-demo-spearman/specs",
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "items": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/user/agent-sessions/claw-demo-spearman/drafts",
+   "json": {
+    "code": 0,
+    "message": "success",
+    "data": {
+     "drafts": []
+    }
+   }
+  }
+ ]
+}
